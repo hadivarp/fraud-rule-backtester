@@ -13,6 +13,9 @@ holdout that was sealed until the method was frozen.
 amount rules. That set lost to a one-line amount threshold by 1.4 points of
 case recall, 95% interval [0.4, 2.6], on the pre-registered test.**
 
+The product here is the measurement: a pre-registered test that can say no,
+including to my own rules.
+
 | at 25 alerts per 1,000 accounts per day | case recall | alerts actually spent |
 | --- | --- | --- |
 | `amount >= 592.42` — one line | **85.5%** (81.8–88.5) | 28.5 per 1k/day |
