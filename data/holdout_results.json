@@ -1,9 +1,9 @@
 {
-  "preregistration_commit": "727bba8e427a720481ea566608edc96777d890cf",
+  "preregistration_commit": "0353d6985c9de80e51f14c85b5bdabd7bcb2b829",
   "frozen_model_digest": "faaaa766032a70293cd77af0d69dd3d950ac6302886908aa2a5dfec997fe8622",
   "frozen_rule_thresholds": {
     "amount_vs_own_history": 11.068705558776855,
-    "amount_vs_category_norm": 12.746322631835938
+    "amount_vs_category_norm": 12.93028736114502
   },
   "b0_thresholds": {
     "5": 1197.6,
@@ -31,38 +31,38 @@
       "transaction": {
         "label": "frozen rules",
         "unit": "transaction",
-        "alerts": 4209,
+        "alerts": 4200,
         "tp": 1011,
-        "fp": 3198,
+        "fp": 3189,
         "positives": 2136,
         "n": 478875,
         "base_rate": 0.00446,
-        "precision": 0.2402,
-        "precision_lo": 0.227534,
-        "precision_hi": 0.253339,
-        "lift": 53.851,
+        "precision": 0.240714,
+        "precision_lo": 0.228026,
+        "precision_hi": 0.253877,
+        "lift": 53.966,
         "recall": 0.473315,
         "recall_lo": 0.452208,
         "recall_hi": 0.494517,
-        "alerts_per_1k_accounts_per_day": 26.54
+        "alerts_per_1k_accounts_per_day": 26.48
       },
       "account_day": {
         "label": "frozen rules",
         "unit": "account-day",
-        "alerts": 3496,
+        "alerts": 3487,
         "tp": 364,
-        "fp": 3132,
+        "fp": 3123,
         "positives": 433,
         "n": 135066,
         "base_rate": 0.003206,
-        "precision": 0.104119,
-        "precision_lo": 0.094426,
-        "precision_hi": 0.114681,
-        "lift": 32.478,
+        "precision": 0.104388,
+        "precision_lo": 0.094671,
+        "precision_hi": 0.114975,
+        "lift": 32.562,
         "recall": 0.840647,
         "recall_lo": 0.803199,
         "recall_hi": 0.872104,
-        "alerts_per_1k_accounts_per_day": 22.04
+        "alerts_per_1k_accounts_per_day": 21.99
       }
     },
     "B0 amount": {
@@ -175,38 +175,38 @@
         "transaction": {
           "label": "frozen rules",
           "unit": "transaction",
-          "alerts": 6408,
-          "tp": 1015,
-          "fp": 5393,
+          "alerts": 1987,
+          "tp": 400,
+          "fp": 1587,
           "positives": 2136,
           "n": 478875,
           "base_rate": 0.00446,
-          "precision": 0.158396,
-          "precision_lo": 0.149661,
-          "precision_hi": 0.16754,
-          "lift": 35.511,
-          "recall": 0.475187,
-          "recall_lo": 0.454073,
-          "recall_hi": 0.496391,
-          "alerts_per_1k_accounts_per_day": 40.4
+          "precision": 0.201309,
+          "precision_lo": 0.184262,
+          "precision_hi": 0.219508,
+          "lift": 45.132,
+          "recall": 0.187266,
+          "recall_lo": 0.171288,
+          "recall_hi": 0.204366,
+          "alerts_per_1k_accounts_per_day": 12.53
         },
         "account_day": {
           "label": "frozen rules",
           "unit": "account-day",
-          "alerts": 5650,
-          "tp": 370,
-          "fp": 5280,
+          "alerts": 1756,
+          "tp": 188,
+          "fp": 1568,
           "positives": 433,
           "n": 135066,
           "base_rate": 0.003206,
-          "precision": 0.065487,
-          "precision_lo": 0.059327,
-          "precision_hi": 0.072237,
-          "lift": 20.427,
-          "recall": 0.854503,
-          "recall_lo": 0.818174,
-          "recall_hi": 0.884598,
-          "alerts_per_1k_accounts_per_day": 35.62
+          "precision": 0.107062,
+          "precision_lo": 0.093448,
+          "precision_hi": 0.12239,
+          "lift": 33.396,
+          "recall": 0.43418,
+          "recall_lo": 0.388276,
+          "recall_hi": 0.481242,
+          "alerts_per_1k_accounts_per_day": 11.07
         }
       },
       "B0 amount": {
@@ -287,16 +287,16 @@
       },
       "bootstrap": {
         "point": {
-          "frozen rules": 0.8545034642032333,
+          "frozen rules": 0.4341801385681293,
           "B0 amount": 0.5034642032332564,
           "C1 logistic": 0.39260969976905313
         },
         "pairs": {
           "B0 amount - frozen rules": {
-            "difference": -0.351039,
-            "lo": -0.395778,
-            "hi": -0.307143,
-            "verdict": "frozen rules wins"
+            "difference": 0.069284,
+            "lo": 0.018265,
+            "hi": 0.118162,
+            "verdict": "B0 amount wins"
           },
           "B0 amount - C1 logistic": {
             "difference": 0.110855,
@@ -305,10 +305,10 @@
             "verdict": "B0 amount wins"
           },
           "C1 logistic - frozen rules": {
-            "difference": -0.461894,
-            "lo": -0.510689,
-            "hi": -0.411494,
-            "verdict": "frozen rules wins"
+            "difference": -0.04157,
+            "lo": -0.096019,
+            "hi": 0.013793,
+            "verdict": "tie"
           }
         }
       }
@@ -318,38 +318,38 @@
         "transaction": {
           "label": "frozen rules",
           "unit": "transaction",
-          "alerts": 8524,
-          "tp": 1111,
-          "fp": 7413,
+          "alerts": 8274,
+          "tp": 1097,
+          "fp": 7177,
           "positives": 2136,
           "n": 478875,
           "base_rate": 0.00446,
-          "precision": 0.130338,
-          "precision_lo": 0.123357,
-          "precision_hi": 0.137652,
-          "lift": 29.221,
-          "recall": 0.520131,
-          "recall_lo": 0.498927,
-          "recall_hi": 0.541263,
-          "alerts_per_1k_accounts_per_day": 53.74
+          "precision": 0.132584,
+          "precision_lo": 0.125447,
+          "precision_hi": 0.140062,
+          "lift": 29.724,
+          "recall": 0.513577,
+          "recall_lo": 0.492375,
+          "recall_hi": 0.53473,
+          "alerts_per_1k_accounts_per_day": 52.17
         },
         "account_day": {
           "label": "frozen rules",
           "unit": "account-day",
-          "alerts": 7526,
-          "tp": 388,
-          "fp": 7138,
+          "alerts": 7314,
+          "tp": 386,
+          "fp": 6928,
           "positives": 433,
           "n": 135066,
           "base_rate": 0.003206,
-          "precision": 0.051555,
-          "precision_lo": 0.046784,
-          "precision_hi": 0.056783,
-          "lift": 16.081,
-          "recall": 0.896074,
-          "recall_lo": 0.863763,
-          "recall_hi": 0.921419,
-          "alerts_per_1k_accounts_per_day": 47.45
+          "precision": 0.052775,
+          "precision_lo": 0.047882,
+          "precision_hi": 0.058138,
+          "lift": 16.462,
+          "recall": 0.891455,
+          "recall_lo": 0.85864,
+          "recall_hi": 0.917385,
+          "alerts_per_1k_accounts_per_day": 46.11
         }
       },
       "B0 amount": {
@@ -430,15 +430,15 @@
       },
       "bootstrap": {
         "point": {
-          "frozen rules": 0.8960739030023095,
+          "frozen rules": 0.8914549653579676,
           "B0 amount": 0.8729792147806005,
           "C1 logistic": 0.9076212471131639
         },
         "pairs": {
           "B0 amount - frozen rules": {
-            "difference": -0.023095,
-            "lo": -0.046296,
-            "hi": 0.0,
+            "difference": -0.018476,
+            "lo": -0.04086,
+            "hi": 0.002494,
             "verdict": "tie"
           },
           "B0 amount - C1 logistic": {
@@ -448,11 +448,154 @@
             "verdict": "C1 logistic wins"
           },
           "C1 logistic - frozen rules": {
-            "difference": 0.011547,
-            "lo": -0.005128,
-            "hi": 0.029478,
+            "difference": 0.016166,
+            "lo": 0.0,
+            "hi": 0.033708,
             "verdict": "tie"
           }
+        }
+      }
+    }
+  },
+  "secondary_rematched": {
+    "frozen rules": {
+      "transaction": {
+        "label": "frozen rules",
+        "unit": "transaction",
+        "alerts": 4200,
+        "tp": 1011,
+        "fp": 3189,
+        "positives": 2136,
+        "n": 478875,
+        "base_rate": 0.00446,
+        "precision": 0.240714,
+        "precision_lo": 0.228026,
+        "precision_hi": 0.253877,
+        "lift": 53.966,
+        "recall": 0.473315,
+        "recall_lo": 0.452208,
+        "recall_hi": 0.494517,
+        "alerts_per_1k_accounts_per_day": 26.48
+      },
+      "account_day": {
+        "label": "frozen rules",
+        "unit": "account-day",
+        "alerts": 3487,
+        "tp": 364,
+        "fp": 3123,
+        "positives": 433,
+        "n": 135066,
+        "base_rate": 0.003206,
+        "precision": 0.104388,
+        "precision_lo": 0.094671,
+        "precision_hi": 0.114975,
+        "lift": 32.562,
+        "recall": 0.840647,
+        "recall_lo": 0.803199,
+        "recall_hi": 0.872104,
+        "alerts_per_1k_accounts_per_day": 21.99
+      }
+    },
+    "B0 amount": {
+      "transaction": {
+        "label": "B0 amount",
+        "unit": "transaction",
+        "alerts": 4200,
+        "tp": 1021,
+        "fp": 3179,
+        "positives": 2136,
+        "n": 478875,
+        "base_rate": 0.00446,
+        "precision": 0.243095,
+        "precision_lo": 0.230361,
+        "precision_hi": 0.256299,
+        "lift": 54.5,
+        "recall": 0.477996,
+        "recall_lo": 0.456871,
+        "recall_hi": 0.4992,
+        "alerts_per_1k_accounts_per_day": 26.48
+      },
+      "account_day": {
+        "label": "B0 amount",
+        "unit": "account-day",
+        "alerts": 3476,
+        "tp": 370,
+        "fp": 3106,
+        "positives": 433,
+        "n": 135066,
+        "base_rate": 0.003206,
+        "precision": 0.106444,
+        "precision_lo": 0.096623,
+        "precision_hi": 0.117135,
+        "lift": 33.203,
+        "recall": 0.854503,
+        "recall_lo": 0.818174,
+        "recall_hi": 0.884598,
+        "alerts_per_1k_accounts_per_day": 21.92
+      }
+    },
+    "C1 logistic": {
+      "transaction": {
+        "label": "C1 logistic",
+        "unit": "transaction",
+        "alerts": 4200,
+        "tp": 1113,
+        "fp": 3087,
+        "positives": 2136,
+        "n": 478875,
+        "base_rate": 0.00446,
+        "precision": 0.265,
+        "precision_lo": 0.251872,
+        "precision_hi": 0.278558,
+        "lift": 59.411,
+        "recall": 0.521067,
+        "recall_lo": 0.499863,
+        "recall_hi": 0.542196,
+        "alerts_per_1k_accounts_per_day": 26.48
+      },
+      "account_day": {
+        "label": "C1 logistic",
+        "unit": "account-day",
+        "alerts": 3376,
+        "tp": 385,
+        "fp": 2991,
+        "positives": 433,
+        "n": 135066,
+        "base_rate": 0.003206,
+        "precision": 0.11404,
+        "precision_lo": 0.103754,
+        "precision_hi": 0.125204,
+        "lift": 35.573,
+        "recall": 0.889145,
+        "recall_lo": 0.856084,
+        "recall_hi": 0.915362,
+        "alerts_per_1k_accounts_per_day": 21.29
+      }
+    },
+    "bootstrap": {
+      "point": {
+        "frozen rules": 0.8406466512702079,
+        "B0 amount": 0.8545034642032333,
+        "C1 logistic": 0.8891454965357968
+      },
+      "pairs": {
+        "B0 amount - frozen rules": {
+          "difference": 0.013857,
+          "lo": 0.004405,
+          "hi": 0.025641,
+          "verdict": "B0 amount wins"
+        },
+        "B0 amount - C1 logistic": {
+          "difference": -0.034642,
+          "lo": -0.056054,
+          "hi": -0.015521,
+          "verdict": "C1 logistic wins"
+        },
+        "C1 logistic - frozen rules": {
+          "difference": 0.048499,
+          "lo": 0.025,
+          "hi": 0.073826,
+          "verdict": "C1 logistic wins"
         }
       }
     }

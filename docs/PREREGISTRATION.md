@@ -240,6 +240,19 @@ internally inconsistent, not by checking whether a result was favourable. The
 second run uses the same decision rule, the same budget, the same test and the
 same seed.
 
+**The second run's primary result is the same.** B0 85.5%, C1 84.8%, frozen
+rules 84.1%; B0 beats the rules by +1.4% with a 95% interval of [+0.4%,
++2.6%]; the other two pairs tie. The corrected threshold moved nine alerts.
+Whatever else the double opening cost, it did not change the answer.
+
+**One further disclosure.** The budget-rematched diagnostic was declared in
+this file before the holdout was opened, but had not been written. It was
+implemented and run after the primary result was known. Nothing about it
+chooses a method or a threshold -- it retunes B0 and C1 on holdout rows to
+spend what the rules spent, which is why it was labelled a diagnostic rather
+than a comparison in the first place -- but it was written by someone who had
+already seen the primary, and that is worth knowing.
+
 **How to read this.** A second look at a holdout is a real cost and is not
 waved away by the fix being a bug fix — the opportunity to see the answer
 before correcting the method is exactly what a sealed holdout exists to

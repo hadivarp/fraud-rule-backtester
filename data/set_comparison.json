@@ -15,15 +15,15 @@
           "new_merchant_category"
         ],
         "thresholds": {
-          "amount_vs_own_history": 11.1366,
+          "amount_vs_own_history": 17.4462,
           "amount_vs_category_norm": null,
           "velocity_1h": null,
           "distance_from_home": null,
           "unusual_hour_for_customer": null,
-          "new_merchant_category": 1.0
+          "new_merchant_category": null
         },
         "funded_rows": {
-          "amount_vs_own_history": 9430,
+          "amount_vs_own_history": 4715,
           "amount_vs_category_norm": 0,
           "velocity_1h": 0,
           "distance_from_home": 0,
@@ -79,15 +79,15 @@
         ],
         "thresholds": {
           "amount_vs_own_history": 11.0687,
-          "amount_vs_category_norm": 12.7463,
+          "amount_vs_category_norm": 12.9303,
           "velocity_1h": null,
           "distance_from_home": null,
           "unusual_hour_for_customer": null,
-          "new_merchant_category": 1.0
+          "new_merchant_category": null
         },
         "funded_rows": {
           "amount_vs_own_history": 9500,
-          "amount_vs_category_norm": 9417,
+          "amount_vs_category_norm": 9216,
           "velocity_1h": 0,
           "distance_from_home": 0,
           "unusual_hour_for_customer": 0,
@@ -141,7 +141,7 @@
           "new_merchant_category"
         ],
         "thresholds": {
-          "amount_vs_own_history": 7.2346,
+          "amount_vs_own_history": 7.5497,
           "amount_vs_category_norm": 12.4219,
           "velocity_1h": null,
           "distance_from_home": null,
@@ -149,7 +149,7 @@
           "new_merchant_category": 1.0
         },
         "funded_rows": {
-          "amount_vs_own_history": 15361,
+          "amount_vs_own_history": 14641,
           "amount_vs_category_norm": 9800,
           "velocity_1h": 0,
           "distance_from_home": 0,
@@ -205,14 +205,14 @@
           "new_merchant_category"
         ],
         "thresholds": {
-          "amount_vs_own_history": 11.1366,
+          "amount_vs_own_history": 17.4462,
           "amount_vs_category_norm": null,
           "velocity_1h": null,
           "unusual_hour_for_customer": null,
-          "new_merchant_category": 1.0
+          "new_merchant_category": null
         },
         "funded_rows": {
-          "amount_vs_own_history": 9430,
+          "amount_vs_own_history": 4715,
           "amount_vs_category_norm": 0,
           "velocity_1h": 0,
           "unusual_hour_for_customer": 0,
@@ -266,14 +266,14 @@
         ],
         "thresholds": {
           "amount_vs_own_history": 11.0687,
-          "amount_vs_category_norm": 12.7463,
+          "amount_vs_category_norm": 12.9303,
           "velocity_1h": null,
           "unusual_hour_for_customer": null,
-          "new_merchant_category": 1.0
+          "new_merchant_category": null
         },
         "funded_rows": {
           "amount_vs_own_history": 9500,
-          "amount_vs_category_norm": 9417,
+          "amount_vs_category_norm": 9216,
           "velocity_1h": 0,
           "unusual_hour_for_customer": 0,
           "new_merchant_category": 0
@@ -325,14 +325,14 @@
           "new_merchant_category"
         ],
         "thresholds": {
-          "amount_vs_own_history": 7.2346,
+          "amount_vs_own_history": 7.5497,
           "amount_vs_category_norm": 12.4219,
           "velocity_1h": null,
           "unusual_hour_for_customer": null,
           "new_merchant_category": 1.0
         },
         "funded_rows": {
-          "amount_vs_own_history": 15361,
+          "amount_vs_own_history": 14641,
           "amount_vs_category_norm": 9800,
           "velocity_1h": 0,
           "unusual_hour_for_customer": 0,
@@ -385,12 +385,12 @@
           "new_merchant_category"
         ],
         "thresholds": {
-          "amount_vs_own_history": 11.1366,
+          "amount_vs_own_history": 17.4462,
           "amount_vs_category_norm": null,
-          "new_merchant_category": 1.0
+          "new_merchant_category": null
         },
         "funded_rows": {
-          "amount_vs_own_history": 9430,
+          "amount_vs_own_history": 4715,
           "amount_vs_category_norm": 0,
           "new_merchant_category": 0
         },
@@ -440,12 +440,12 @@
         ],
         "thresholds": {
           "amount_vs_own_history": 11.0687,
-          "amount_vs_category_norm": 12.7463,
-          "new_merchant_category": 1.0
+          "amount_vs_category_norm": 12.9303,
+          "new_merchant_category": null
         },
         "funded_rows": {
           "amount_vs_own_history": 9500,
-          "amount_vs_category_norm": 9417,
+          "amount_vs_category_norm": 9216,
           "new_merchant_category": 0
         },
         "spent": 11788,
@@ -493,12 +493,12 @@
           "new_merchant_category"
         ],
         "thresholds": {
-          "amount_vs_own_history": 7.2346,
+          "amount_vs_own_history": 7.5497,
           "amount_vs_category_norm": 12.4219,
           "new_merchant_category": 1.0
         },
         "funded_rows": {
-          "amount_vs_own_history": 15361,
+          "amount_vs_own_history": 14641,
           "amount_vs_category_norm": 9800,
           "new_merchant_category": 8522
         },
@@ -548,7 +548,7 @@
     "best_recall": "A all six",
     "frozen": {
       "amount_vs_own_history": 11.068705558776855,
-      "amount_vs_category_norm": 12.746322631835938
+      "amount_vs_category_norm": 12.93028736114502
     }
   }
 }

@@ -10,14 +10,14 @@
   "spent": 11788,
   "thresholds": {
     "amount_vs_own_history": 11.068705558776855,
-    "amount_vs_category_norm": 12.746322631835938
+    "amount_vs_category_norm": 12.93028736114502
   },
   "unfunded": [
     "new_merchant_category"
   ],
   "marginal_precision": {
     "amount_vs_own_history": 0.182,
-    "amount_vs_category_norm": 0.21,
+    "amount_vs_category_norm": 0.222,
     "new_merchant_category": null
   },
   "allocator_training": {
@@ -63,38 +63,38 @@
     "transaction": {
       "label": "frozen thresholds replayed",
       "unit": "transaction",
-      "alerts": 11895,
-      "tp": 2935,
-      "fp": 8960,
+      "alerts": 11788,
+      "tp": 2920,
+      "fp": 8868,
       "positives": 6163,
       "n": 1212595,
       "base_rate": 0.005082,
-      "precision": 0.246742,
-      "precision_lo": 0.239077,
-      "precision_hi": 0.254571,
-      "lift": 48.548,
-      "recall": 0.476229,
-      "recall_lo": 0.463779,
-      "recall_hi": 0.488709,
-      "alerts_per_1k_accounts_per_day": 25.23
+      "precision": 0.24771,
+      "precision_lo": 0.24,
+      "precision_hi": 0.255584,
+      "lift": 48.738,
+      "recall": 0.473795,
+      "recall_lo": 0.461349,
+      "recall_hi": 0.486274,
+      "alerts_per_1k_accounts_per_day": 25.0
     },
     "account_day": {
       "label": "frozen thresholds replayed",
       "unit": "account-day",
-      "alerts": 9774,
-      "tp": 1012,
-      "fp": 8762,
+      "alerts": 9684,
+      "tp": 1011,
+      "fp": 8673,
       "positives": 1246,
       "n": 386032,
       "base_rate": 0.003228,
-      "precision": 0.10354,
-      "precision_lo": 0.097655,
-      "precision_hi": 0.109737,
-      "lift": 32.078,
-      "recall": 0.812199,
-      "recall_lo": 0.789566,
-      "recall_hi": 0.832913,
-      "alerts_per_1k_accounts_per_day": 20.73
+      "precision": 0.104399,
+      "precision_lo": 0.098465,
+      "precision_hi": 0.110647,
+      "lift": 32.345,
+      "recall": 0.811396,
+      "recall_lo": 0.788731,
+      "recall_hi": 0.832148,
+      "alerts_per_1k_accounts_per_day": 20.54
     }
   }
 }

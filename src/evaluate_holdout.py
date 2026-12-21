@@ -202,6 +202,40 @@ def main():
                   f"  95% [{d['lo']:+.1%}, {d['hi']:+.1%}]   {d['verdict']}")
         results["secondary_budgets"][key]["bootstrap"] = {"point": pt, "pairs": pr}
 
+    # ---- SECONDARY: budget-rematched -----------------------------------------
+    # Declared in the pre-registration. The frozen rules spend 26.5 per 1,000
+    # accounts per day on the holdout, B0 spends 28.5 and C1 only 15.7, so the
+    # primary is not a like-for-like trade. Here B0 and C1 are retuned on
+    # holdout rows to spend exactly what the rules spend.
+    #
+    # Retuning on holdout rows is the thing the primary exists to avoid, so
+    # this can only ever say whether a budget gap explains a result. It
+    # decides nothing.
+    print(f"\n{'=' * 78}")
+    target = results["primary"]["frozen rules"]["transaction"]["alerts"]
+    print(f"SECONDARY (diagnostic): B0 and C1 retuned on holdout rows to spend")
+    print(f"the {target:,} alerts the frozen rules actually spent")
+
+    amounts = sorted(sub.amt, reverse=True)
+    b0_cut = amounts[min(target, len(amounts)) - 1]
+    _, c1_s = c1_flags(sub, sub_feats, frozen_model, "25")
+    c1_cut = sorted(c1_s, reverse=True)[min(target, len(c1_s)) - 1]
+    rematched = {
+        "frozen rules": rules_f,
+        "B0 amount": [1 if a >= b0_cut else 0 for a in sub.amt],
+        "C1 logistic": [1 if v >= c1_cut else 0 for v in c1_s],
+    }
+    results["secondary_rematched"] = score_all(sub, rematched, "rematched")
+    fd, ct = per_account_cases(sub, rematched)
+    pt, pr = paired_bootstrap(fd, ct)
+    for name, rec in sorted(pt.items(), key=lambda t: -t[1]):
+        print(f"    {name:<16}case recall {rec:6.1%}")
+    print()
+    for pair, d in pr.items():
+        print(f"    {pair:<34}{d['difference']:+7.1%}"
+              f"  95% [{d['lo']:+.1%}, {d['hi']:+.1%}]   {d['verdict']}")
+    results["secondary_rematched"]["bootstrap"] = {"point": pt, "pairs": pr}
+
     path = DATA / "holdout_results.json"
     path.write_text(json.dumps(results, indent=2, default=str) + "\n")
     print(f"\nwrote {path.relative_to(ROOT)}")
