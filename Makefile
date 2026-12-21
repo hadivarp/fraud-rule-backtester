@@ -10,9 +10,10 @@
 
 PY := cd src && PYTHONPATH=. python3
 
-.PHONY: reproduce data describe audit baselines rules sweep sets shadow clean distclean
+.PHONY: reproduce data describe audit baselines rules sweep sets shadow \
+        challenger holdout clean distclean
 
-reproduce: data describe audit baselines rules sweep sets shadow
+reproduce: data describe audit baselines rules sweep sets shadow challenger holdout
 	@echo
 	@echo "Rebuilt every published number."
 
@@ -49,11 +50,19 @@ sets:
 shadow:
 	$(PY) shadow.py off unusual_hour_for_customer
 
+## fit the logistic challenger on training rows and freeze it
+challenger:
+	$(PY) fit_challenger.py
+
+## open the holdout, against artefacts frozen beforehand
+holdout:
+	$(PY) evaluate_holdout.py
+
 clean:
 	rm -f data/fraud.db data/describe.json data/signal_audit.json \
 	      data/baselines.json data/rules_train.json data/category_norms.json \
 	      data/sweep.json data/set_comparison.json data/frozen_rules.json \
-	      data/shadow.json
+	      data/shadow.json data/frozen_model.json data/holdout_results.json
 
 ## also discard the 545 MB of generated CSVs and the vendored generator
 distclean: clean

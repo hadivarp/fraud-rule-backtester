@@ -1,0 +1,419 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Rule Backtest</title>
+<meta name="description" content="Six fraud rules were written. Costing them against a fixed alert budget left two amount rules, and that set lost to a single amount threshold by 1.4 points of case recall, 95% interval [0.4, 2.6], on a sealed holdout. Synthetic data, pre-registered.">
+<link rel="canonical" href="https://hadivarp.github.io/fraud-rule-backtester/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fraud rule backtester">
+<meta property="og:url" content="https://hadivarp.github.io/fraud-rule-backtester/">
+<meta property="og:title" content="Six fraud rules, costed down to two, beaten by one line of code">
+<meta property="og:description" content="Six fraud rules were written. Costing them against a fixed alert budget left two amount rules, and that set lost to a single amount threshold by 1.4 points of case recall, 95% interval [0.4, 2.6], on a sealed holdout. Synthetic data, pre-registered.">
+<meta property="og:image" content="https://hadivarp.github.io/fraud-rule-backtester/og-image.png">
+<meta property="og:image:secure_url" content="https://hadivarp.github.io/fraud-rule-backtester/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Case recall at 25 alerts per 1,000 accounts per day: one-line amount threshold 85.5 percent, logistic regression 84.8 percent, the two frozen rules 84.1 percent. The baseline beats the rules by 1.4 points with a 95 percent interval of 0.4 to 2.6.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Six fraud rules, costed down to two, beaten by one line of code">
+<meta name="twitter:description" content="Six fraud rules were written. Costing them against a fixed alert budget left two amount rules, and that set lost to a single amount threshold by 1.4 points of case recall, 95% interval [0.4, 2.6], on a sealed holdout. Synthetic data, pre-registered.">
+<meta name="twitter:image" content="https://hadivarp.github.io/fraud-rule-backtester/og-image.png">
+<meta name="twitter:image:alt" content="Case recall at 25 alerts per 1,000 accounts per day: one-line amount threshold 85.5 percent, logistic regression 84.8 percent, the two frozen rules 84.1 percent. The baseline beats the rules by 1.4 points with a 95 percent interval of 0.4 to 2.6.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
+<style>
+:root{
+  --ground:#FAFAFC; --panel:#FFFFFF; --faint:#F1F3F8;
+  --ink:#15171D; --muted:#636B7B; --rule:#E2E5EC;
+  --accent:#3D5A80; --ok:#2F7D6A; --warn:#A8700F; --crit:#A33A32;
+  --shadow:0 1px 2px rgba(21,23,29,.05);
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#101217; --panel:#181B22; --faint:#1C2029;
+    --ink:#E7E9EE; --muted:#929AAA; --rule:#272B35;
+    --accent:#8FA9CC; --ok:#5FB89F; --warn:#D7A44E; --crit:#D97069;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101217; --panel:#181B22; --faint:#1C2029;
+  --ink:#E7E9EE; --muted:#929AAA; --rule:#272B35;
+  --accent:#8FA9CC; --ok:#5FB89F; --warn:#D7A44E; --crit:#D97069;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px; margin:0 auto; padding-inline:24px; padding-block:0 96px}
+.rail{max-width:68ch}
+h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:0}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem); line-height:1.08; letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem); line-height:1.2; letter-spacing:-.01em}
+h3{font-size:1.1rem; line-height:1.3}
+p{margin:0 0 1em}
+a{color:inherit}
+.eyebrow{
+  font-family:var(--mono); font-size:.7rem; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  margin:0 0 .75rem;
+}
+section{padding-block:clamp(40px,6vw,68px); border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+
+/* masthead */
+.mast{padding-block:clamp(48px,8vw,88px) clamp(32px,5vw,48px)}
+.mast .kicker{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 1.25rem;
+}
+.lede{font-size:clamp(1.05rem,2.1vw,1.2rem); color:var(--muted); margin-top:1.1rem; max-width:62ch}
+.byline{
+  font-family:var(--mono); font-size:.76rem; color:var(--muted);
+  margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:.4rem 1.25rem;
+}
+
+/* the gap */
+.gap{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:3px; overflow:hidden; margin-top:2rem;
+}
+.gap>div{background:var(--panel); padding:1.5rem 1.4rem}
+.gap .n{
+  font-family:var(--mono); font-size:clamp(2rem,5vw,2.9rem); font-weight:500;
+  line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+  display:block; margin-bottom:.5rem;
+}
+.gap .in{color:var(--muted)}
+.gap .out{color:var(--crit)}
+.gap .lab{font-family:var(--mono); font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.15rem}
+.gap .sub{font-size:.85rem; color:var(--muted); line-height:1.45}
+
+/* sourced numbers */
+.s{
+  text-decoration:none; border-bottom:1px dotted var(--accent);
+  color:inherit; white-space:nowrap;
+}
+.s:hover,.s:focus-visible{border-bottom-style:solid; color:var(--accent)}
+a:focus-visible,.s:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+/* tables */
+.tw{overflow-x:auto; margin:1.75rem 0 .75rem; border:1px solid var(--rule); border-radius:3px}
+table{border-collapse:collapse; width:100%; min-width:600px; background:var(--panel); font-size:.875rem}
+caption{text-align:left; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); padding:.9rem 1rem .5rem}
+th,td{padding:.58rem 1rem; text-align:right; border-top:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:var(--mono); font-size:.7rem; font-weight:500; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--muted); border-top:1px solid var(--rule);
+  background:var(--faint);
+}
+tbody td{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.84rem}
+tbody td:first-child{font-family:var(--body); font-size:.875rem}
+tr.hi td{background:var(--faint); font-weight:600}
+.ci{color:var(--muted); font-size:.78rem}
+.note{font-size:.84rem; color:var(--muted); margin:.4rem 0 0}
+
+/* chart */
+figure{margin:1.75rem 0 0}
+.chart{
+  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
+  padding:1rem .5rem .5rem; overflow-x:auto;
+}
+.chart svg{display:block; min-width:640px; width:100%; height:auto}
+figcaption{font-size:.84rem; color:var(--muted); margin-top:.7rem; max-width:68ch}
+
+/* callout */
+.callout{
+  border-left:2px solid var(--accent); background:var(--panel);
+  padding:1.1rem 1.3rem; margin:1.75rem 0; border-radius:0 3px 3px 0;
+}
+.callout p:last-child{margin-bottom:0}
+.callout .eyebrow{color:var(--accent)}
+
+/* limitation list */
+.lims{list-style:none; padding:0; margin:1.5rem 0 0; display:grid; gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+.lims li{background:var(--panel); padding:1.05rem 1.3rem}
+.lims b{display:block; font-weight:600; margin-bottom:.15rem}
+.lims span{font-size:.9rem; color:var(--muted)}
+
+/* code */
+pre{
+  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
+  padding:1rem 1.2rem; overflow-x:auto; margin:1.25rem 0;
+  font-family:var(--mono); font-size:.82rem; line-height:1.65;
+}
+code{font-family:var(--mono); font-size:.88em}
+pre .c{color:var(--muted)}
+
+/* source list */
+.srcs{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:3px; overflow:hidden; margin-top:1.5rem}
+.srcs>div{background:var(--panel); padding:.9rem 1.2rem; display:grid;
+  grid-template-columns:minmax(0,1fr); gap:.15rem}
+.srcs a{font-family:var(--mono); font-size:.78rem; word-break:break-all; color:var(--accent)}
+.srcs span{font-size:.85rem; color:var(--muted)}
+.tag{
+  display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:500;
+  letter-spacing:.07em; text-transform:uppercase; padding:.12rem .45rem;
+  border-radius:2px; border:1px solid currentColor; vertical-align:.08em;
+}
+.tag.ok{color:var(--ok)} .tag.no{color:var(--crit)} .tag.mid{color:var(--warn)}
+footer{border-top:1px solid var(--rule); padding-block:2rem; font-size:.84rem; color:var(--muted)}
+@media (max-width:560px){ .gap>div{padding:1.2rem 1.1rem} }
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+<p class="kicker">Fraud rule backtester</p>
+<h1>Six fraud rules, costed down to two, beaten by one line of code</h1>
+<p class="lede">A backtester for fraud detection rules: per-rule precision and recall with
+intervals, one shared alert budget split between competing rules, and a holdout sealed
+until the method was frozen. The rules lost. That is the result.</p>
+<div class="byline">
+  <span>Synthetic data &middot; Sparkov, MIT, generated locally</span>
+  <span>1,692,761 transactions &middot; 998 accounts &middot; 2023&ndash;2024</span>
+  <span>Python standard library &middot; no keys, no accounts</span>
+</div>
+
+<div class="gap">
+  <div>
+    <p class="lab">One line of code</p>
+    <p class="n in">85.5%</p>
+    <p class="sub">Case recall on the sealed holdout for <code>amount &gt;= 592.42</code>,
+    95% interval 81.8&ndash;88.5. It spent 28.5 alerts per 1,000 accounts per day.</p>
+  </div>
+  <div>
+    <p class="lab">The two frozen rules</p>
+    <p class="n out">84.1%</p>
+    <p class="sub">95% interval 80.3&ndash;87.2, spending 26.5 alerts per 1,000 accounts
+    per day. Six rules were written; costing them left these two, both amount rules.</p>
+  </div>
+  <div>
+    <p class="lab">Difference, paired bootstrap</p>
+    <p class="n">+1.4</p>
+    <p class="sub">Points of case recall to the baseline, 95% interval
+    [+0.4, +2.6]. The interval excludes zero, so under the pre-registered rule this is a
+    loss for the rules, not a tie.</p>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:1.75rem">
+<p class="eyebrow">Disclosure</p>
+<p><b>The holdout was opened twice.</b> After the first run a secondary row looked wrong &mdash;
+the frozen rules were spending 40.4 alerts per 1,000 accounts per day at a budget they had
+been tuned to 10. That led to two bugs in how a threshold is <i>recorded</i>, and the
+holdout had to be scored again. What changed: <b>nine alerts</b>, 4,209 to 4,200. Every
+recall, interval and verdict is unchanged. The first run was committed in full before the
+second was run and is kept in the repository. No threshold, weight, rule set or decision
+rule was changed in response to a holdout number &mdash; but a second look at a sealed
+holdout is a real cost, and the fix being a bug fix does not refund it.</p>
+</div>
+</header>
+
+<section>
+<div class="rail">
+<h2>The measurement, before the rules</h2>
+<p>Before a single rule was written, every rule family was tested for whether this data can
+support it at all. A backtester that reports a carefully tuned threshold for a rule its
+data cannot support is reporting noise with a confidence interval around it.</p>
+<p>Two of seven came back as measured nulls. Both were kept and published rather than
+quietly dropped.</p>
+</div>
+
+<div class="tw">
+<table>
+<thead><tr><th>Rule family</th><th>AUC (95%)</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>amount vs the card&rsquo;s own history</td><td>0.896 <span class="ci">(0.890&ndash;0.901)</span></td><td><span class="tag ok">strong</span></td></tr>
+<tr><td>amount vs the merchant category&rsquo;s norm</td><td>0.881 <span class="ci">(0.876&ndash;0.887)</span></td><td><span class="tag ok">strong</span></td></tr>
+<tr><td>unusual hour for this cardholder</td><td>0.671 <span class="ci">(0.664&ndash;0.678)</span></td><td><span class="tag mid">moderate</span></td></tr>
+<tr><td>velocity, 1 hour</td><td>0.644 <span class="ci">(0.637&ndash;0.652)</span></td><td><span class="tag mid">weak</span></td></tr>
+<tr><td>new merchant category for this card</td><td>0.627 <span class="ci">(0.620&ndash;0.635)</span></td><td><span class="tag mid">weak</span></td></tr>
+<tr><td>velocity, 24 hours</td><td>0.505 <span class="ci">(0.498&ndash;0.512)</span></td><td><span class="tag no">null</span></td></tr>
+<tr><td>distance from home</td><td>0.507 <span class="ci">(0.500&ndash;0.514)</span></td><td><span class="tag no">null</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Distance is null by construction, not by bad luck: the generator draws every
+merchant coordinate uniformly around the cardholder&rsquo;s home with no regard to fraud, and
+the &ldquo;travelling&rdquo; branch is hard-disabled in its source.</p>
+</section>
+
+<section>
+<h2>The pre-registered result</h2>
+<div class="rail">
+<p>One primary comparison, named before the holdout was opened: case recall at 25 alerts per
+1,000 accounts per day, tested by a paired bootstrap over 862 accounts with 10,000
+replicates. Accounts are the independent unit &mdash; a card&rsquo;s transactions and its single
+fraud burst move together.</p>
+</div>
+
+<div class="tw">
+<table>
+<thead><tr><th>Method</th><th>Case recall</th><th>Precision</th><th>Lift</th><th>Alerts per 1k/day</th></tr></thead>
+<tbody>
+<tr><td>one-line amount threshold</td><td><b>85.5%</b> <span class="ci">(81.8&ndash;88.5)</span></td><td>22.9%</td><td>51.3&times;</td><td>28.5</td></tr>
+<tr><td>logistic regression</td><td>84.8% <span class="ci">(81.1&ndash;87.8)</span></td><td>40.6%</td><td>91.1&times;</td><td>15.7</td></tr>
+<tr><td>the two frozen rules</td><td>84.1% <span class="ci">(80.3&ndash;87.2)</span></td><td>24.1%</td><td>54.0&times;</td><td>26.5</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<thead><tr><th>Comparison</th><th>Difference</th><th>95% interval</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>baseline &minus; rules</td><td>+1.4%</td><td>[+0.4%, +2.6%]</td><td><span class="tag no">baseline wins</span></td></tr>
+<tr><td>baseline &minus; logistic</td><td>+0.7%</td><td>[&minus;0.5%, +2.0%]</td><td><span class="tag mid">tie</span></td></tr>
+<tr><td>logistic &minus; rules</td><td>+0.7%</td><td>[&minus;0.7%, +2.1%]</td><td><span class="tag mid">tie</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+<p class="eyebrow">What was expected</p>
+<p>The pre-registration predicted a tie, and said why: once the six rules were costed against
+a budget, the two that survived were both amount rules, so the set was close to a
+re-derivation of the baseline it was being tested against. It came out slightly worse than
+that. Nothing was re-fitted in response.</p>
+</div>
+
+<div class="rail">
+<h3>Secondary: the logistic regression</h3>
+<p>It <b>matched the baseline on recall &mdash; a tie &mdash; while spending 45% fewer
+alerts</b>: 15.7 against 28.5 per 1,000 accounts per day, at lift 91&times; against 51&times;.</p>
+<p>A budget-rematched comparison, retuning the baseline and the model to spend exactly what
+the rules spent, puts the model first at 88.9%. That retuning <b>picks thresholds using
+holdout rows</b>, which is the thing the primary comparison exists to avoid. It is a
+diagnostic for whether the budget gap explains the result, it decides nothing, and it was
+written after the primary number was known.</p>
+</div>
+</section>
+
+<section>
+<h2>Lift, not precision, when the base rate moves</h2>
+<div class="rail">
+<p>The rules&rsquo; precision fell from 24.8% in training to 24.1% on the holdout. Their lift
+<i>rose</i>, from 48.7&times; to 54.0&times;. The base rate fell from 0.508% to 0.446%, because the
+holdout contains December, where the generator roughly doubles legitimate volume while
+placing fraud uniformly in time.</p>
+<p>Precision alone would have read as mild degradation. It was a rarer fraud, not a worse
+rule. Every precision figure in this project is published next to its lift and its period&rsquo;s
+base rate.</p>
+</div>
+</section>
+
+<section>
+<h2>One rule, switched off</h2>
+<div class="rail">
+<p>Shadow mode answers the question a fraud team asks out loud. Against the rule set as
+written, before any costing:</p>
+</div>
+<div class="tw">
+<table>
+<thead><tr><th></th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>alerts</td><td>255,538</td><td>113,212</td><td>&minus;142,326</td></tr>
+<tr><td>alerts per 1,000 accounts per day</td><td>542.0</td><td>240.1</td><td>&minus;301.8</td></tr>
+<tr><td>precision</td><td>2.0%</td><td>4.4%</td><td>+2.4%</td></tr>
+<tr><td>fraud cases caught</td><td>1,220</td><td>1,220</td><td><b>0</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Switching off the hour rule removes 56% of the alert queue and loses no fraud
+case at all. Everything it caught is caught by something else. Nobody would have guessed
+that from the rule&rsquo;s own precision.</p>
+</section>
+
+<section>
+<h2>The data is synthetic</h2>
+<div class="rail">
+<p>Every transaction comes from Sparkov, an MIT-licensed generator run locally at a pinned
+commit from a fixed seed. No Kaggle account, no API key, no manual download.</p>
+<p>This can show that the machinery is right: point-in-time features that provably do not
+leak, intervals computed properly, an alert budget that behaves as claimed. It cannot show
+anything about real fraud. Three limitations matter most, and all three are properties of
+the generator rather than of fraud.</p>
+</div>
+<ul class="lims">
+<li><b>Fraud amounts are capped &mdash; the opposite of real fraud</b>
+<span>The largest fraudulent transaction is 1,377.60; the largest legitimate one is
+24,322.36. Above about 1,500 there is no fraud at all. In reality the biggest transactions
+carry more risk, not less, so an amount threshold is flattered here in a way it would not be
+in production.</span></li>
+<li><b>A card&rsquo;s first fortnight is never scored</b>
+<span>Three rules compare a transaction against the card&rsquo;s own past, and none may fire until
+it has 30 prior transactions. That silences exactly the window where real programmes see
+application fraud and takeover on newly issued cards.</span></li>
+<li><b>Distance from home is null by construction</b>
+<span>The generator draws every merchant coordinate uniformly around the cardholder&rsquo;s home
+regardless of fraud, and the travelling branch is hard-disabled. AUC 0.5070
+(0.4997&ndash;0.5142). The rule was kept and its null published.</span></li>
+</ul>
+<p class="note">Thirteen limitations are recorded in full in the repository, written as they
+were found rather than at the end. A sealed holdout on self-generated data shows that no
+threshold was tuned on the rows it is scored against. It cannot show that these rules
+generalise beyond this generator.</p>
+</section>
+
+<section>
+<h2>What I would tell a fraud team</h2>
+<ul class="lims">
+<li><b>Compare to a one-line baseline before anything else</b>
+<span>A single amount threshold beat a tuned rule set here and tied a logistic regression.
+If a new rule or model cannot beat one line of code at the same alert volume, that is the
+finding &mdash; and it is cheaper to learn on day one than after a quarter of engineering.</span></li>
+<li><b>Cost the rule set at a fixed alert budget before adding to it</b>
+<span>Rules do not get a budget each. The queue has one size and every rule competes for it.
+Switching off one rule here removed 56% of the queue and lost zero fraud cases.</span></li>
+<li><b>Report lift, not only precision, whenever the base rate can move</b>
+<span>Precision fell while lift rose, because fraud got rarer rather than the rules getting
+worse. Precision alone would have read as degradation.</span></li>
+</ul>
+</section>
+
+<section>
+<h2>Checks that are part of the method</h2>
+<ul class="lims">
+<li><b>Leak check</b><span>Every point-in-time feature re-derived the slow, obvious way for
+11,206 rows across all 862 accounts &mdash; 78,442 comparisons &mdash; by code that shares no
+logic with the fast path, so it cannot inherit its mistakes.</span></li>
+<li><b>Split guard</b><span>Any module not on a short allow-list raises if it asks for holdout
+rows, including by asking for the whole series, and the guard looks past plumbing modules to
+find the real caller.</span></li>
+<li><b>Allocator invariant</b><span>The rows a recorded threshold admits must be exactly the
+rows that were paid for. This assertion exists because its violation is what caused the
+second holdout look.</span></li>
+<li><b>Set sanity</b><span>An allocated rule set can never score below its own best single
+rule. The first allocator did, which is how a real bug was caught rather than
+published.</span></li>
+<li><b>Reproducible generation</b><span>The generator&rsquo;s own entry point seeds only Faker and
+runs across a process pool, so one seed gave 1,740,062 rows and then 1,751,181. A
+single-process driver seeds every stream, modifies nothing upstream, and three full-scale
+runs now agree byte for byte.</span></li>
+</ul>
+</section>
+
+<footer>
+<div class="rail">
+<p><a class="s" href="https://github.com/hadivarp/fraud-rule-backtester">Method and source on GitHub</a></p>
+<p class="note">MIT. The generator is separately MIT, Copyright &copy; 2016&ndash;2022 Brandon
+Harris, and is fetched rather than vendored. One command rebuilds every figure on this
+page.</p>
+</div>
+</footer>
+
+</div>
