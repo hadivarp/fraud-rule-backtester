@@ -16,7 +16,7 @@ has been scored against it.
 | Account eligibility | `src/ingest.py` | decided on training rows only; 136 of 998 accounts excluded |
 | Merchant-category norms | `data/category_norms.json` | fitted on training rows, unlabelled |
 | Chosen rule set | `data/frozen_rules.json` | set C — `amount_vs_own_history`, `amount_vs_category_norm`, `new_merchant_category` |
-| Frozen thresholds | `data/frozen_rules.json` | `amt_robust_z_customer > 11.068706`, `amt_robust_z_category > 12.746323`; `new_merchant_category` unfunded at this budget |
+| Frozen thresholds | `data/frozen_rules.json` | `amt_robust_z_customer > 11.068706`, `amt_robust_z_category > 12.746323`; `new_merchant_category` unfunded at this budget — **the second value was later corrected to 12.930310, see the addendum** |
 | Decision budget | `src/compare_sets.py` | 25 alerts per 1,000 accounts per day |
 | Warm-up | `src/features.py` | 30 prior transactions |
 
@@ -88,7 +88,7 @@ unchanged:
 
 | Method | Threshold, fixed on training |
 | --- | --- |
-| Frozen rules | `amt_robust_z_customer > 11.068706`, `amt_robust_z_category > 12.746323` |
+| Frozen rules | `amt_robust_z_customer > 11.068706`, `amt_robust_z_category > 12.746323` (corrected to 12.930310; see the addendum) |
 | B0 | `amount >= 592.42` — the value that spends 25.0 per 1,000 accounts per day on training |
 | C1 | score threshold set on training to spend 25 per 1,000 accounts per day |
 
