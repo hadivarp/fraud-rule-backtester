@@ -10,9 +10,9 @@
 
 PY := cd src && PYTHONPATH=. python3
 
-.PHONY: reproduce data describe audit baselines rules clean distclean
+.PHONY: reproduce data describe audit baselines rules sweep sets shadow clean distclean
 
-reproduce: data describe audit baselines rules
+reproduce: data describe audit baselines rules sweep sets shadow
 	@echo
 	@echo "Rebuilt every published number."
 
@@ -37,9 +37,23 @@ baselines:
 rules:
 	$(PY) run_rules.py
 
+## what each rule buys at every price, on its own
+sweep:
+	$(PY) sweep.py
+
+## three candidate sets at matched budgets; freeze the chosen one
+sets:
+	$(PY) compare_sets.py
+
+## the question a fraud team actually asks
+shadow:
+	$(PY) shadow.py off unusual_hour_for_customer
+
 clean:
 	rm -f data/fraud.db data/describe.json data/signal_audit.json \
-	      data/baselines.json data/rules_train.json data/category_norms.json
+	      data/baselines.json data/rules_train.json data/category_norms.json \
+	      data/sweep.json data/set_comparison.json data/frozen_rules.json \
+	      data/shadow.json
 
 ## also discard the 545 MB of generated CSVs and the vendored generator
 distclean: clean

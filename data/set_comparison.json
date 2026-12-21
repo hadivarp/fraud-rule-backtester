@@ -1,0 +1,554 @@
+{
+  "period": "train",
+  "accounts": 862,
+  "days": 547,
+  "decision_budget": 25,
+  "sets": {
+    "A all six": {
+      "10": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "velocity_1h",
+          "distance_from_home",
+          "unusual_hour_for_customer",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 11.1366,
+          "amount_vs_category_norm": null,
+          "velocity_1h": null,
+          "distance_from_home": null,
+          "unusual_hour_for_customer": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 9430,
+          "amount_vs_category_norm": 0,
+          "velocity_1h": 0,
+          "distance_from_home": 0,
+          "unusual_hour_for_customer": 0,
+          "new_merchant_category": 0
+        },
+        "spent": 4715,
+        "transaction": {
+          "label": "A all six",
+          "unit": "transaction",
+          "alerts": 4715,
+          "tp": 1060,
+          "fp": 3655,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.224814,
+          "precision_lo": 0.213125,
+          "precision_hi": 0.236951,
+          "lift": 44.233,
+          "recall": 0.171994,
+          "recall_lo": 0.162778,
+          "recall_hi": 0.181619,
+          "alerts_per_1k_accounts_per_day": 10.0
+        },
+        "account_day": {
+          "label": "A all six",
+          "unit": "account-day",
+          "alerts": 4054,
+          "tp": 442,
+          "fp": 3612,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.109028,
+          "precision_lo": 0.099801,
+          "precision_hi": 0.118995,
+          "lift": 33.779,
+          "recall": 0.354735,
+          "recall_lo": 0.328654,
+          "recall_hi": 0.38171,
+          "alerts_per_1k_accounts_per_day": 8.6
+        }
+      },
+      "25": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "velocity_1h",
+          "distance_from_home",
+          "unusual_hour_for_customer",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 11.0687,
+          "amount_vs_category_norm": 12.7463,
+          "velocity_1h": null,
+          "distance_from_home": null,
+          "unusual_hour_for_customer": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 9500,
+          "amount_vs_category_norm": 9417,
+          "velocity_1h": 0,
+          "distance_from_home": 0,
+          "unusual_hour_for_customer": 0,
+          "new_merchant_category": 0
+        },
+        "spent": 11788,
+        "transaction": {
+          "label": "A all six",
+          "unit": "transaction",
+          "alerts": 11788,
+          "tp": 2920,
+          "fp": 8868,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.24771,
+          "precision_lo": 0.24,
+          "precision_hi": 0.255584,
+          "lift": 48.738,
+          "recall": 0.473795,
+          "recall_lo": 0.461349,
+          "recall_hi": 0.486274,
+          "alerts_per_1k_accounts_per_day": 25.0
+        },
+        "account_day": {
+          "label": "A all six",
+          "unit": "account-day",
+          "alerts": 9684,
+          "tp": 1011,
+          "fp": 8673,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.104399,
+          "precision_lo": 0.098465,
+          "precision_hi": 0.110647,
+          "lift": 32.345,
+          "recall": 0.811396,
+          "recall_lo": 0.788731,
+          "recall_hi": 0.832148,
+          "alerts_per_1k_accounts_per_day": 20.54
+        }
+      },
+      "50": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "velocity_1h",
+          "distance_from_home",
+          "unusual_hour_for_customer",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 7.2346,
+          "amount_vs_category_norm": 12.4219,
+          "velocity_1h": null,
+          "distance_from_home": null,
+          "unusual_hour_for_customer": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 15361,
+          "amount_vs_category_norm": 9800,
+          "velocity_1h": 0,
+          "distance_from_home": 0,
+          "unusual_hour_for_customer": 0,
+          "new_merchant_category": 8522
+        },
+        "spent": 23576,
+        "transaction": {
+          "label": "A all six",
+          "unit": "transaction",
+          "alerts": 23576,
+          "tp": 3916,
+          "fp": 19660,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.166101,
+          "precision_lo": 0.161405,
+          "precision_hi": 0.170906,
+          "lift": 32.681,
+          "recall": 0.635405,
+          "recall_lo": 0.623307,
+          "recall_hi": 0.647334,
+          "alerts_per_1k_accounts_per_day": 50.0
+        },
+        "account_day": {
+          "label": "A all six",
+          "unit": "account-day",
+          "alerts": 20253,
+          "tp": 1137,
+          "fp": 19116,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.05614,
+          "precision_lo": 0.053053,
+          "precision_hi": 0.059395,
+          "lift": 17.393,
+          "recall": 0.91252,
+          "recall_lo": 0.895537,
+          "recall_hi": 0.926967,
+          "alerts_per_1k_accounts_per_day": 42.95
+        }
+      }
+    },
+    "B without the null": {
+      "10": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "velocity_1h",
+          "unusual_hour_for_customer",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 11.1366,
+          "amount_vs_category_norm": null,
+          "velocity_1h": null,
+          "unusual_hour_for_customer": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 9430,
+          "amount_vs_category_norm": 0,
+          "velocity_1h": 0,
+          "unusual_hour_for_customer": 0,
+          "new_merchant_category": 0
+        },
+        "spent": 4715,
+        "transaction": {
+          "label": "B without the null",
+          "unit": "transaction",
+          "alerts": 4715,
+          "tp": 1060,
+          "fp": 3655,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.224814,
+          "precision_lo": 0.213125,
+          "precision_hi": 0.236951,
+          "lift": 44.233,
+          "recall": 0.171994,
+          "recall_lo": 0.162778,
+          "recall_hi": 0.181619,
+          "alerts_per_1k_accounts_per_day": 10.0
+        },
+        "account_day": {
+          "label": "B without the null",
+          "unit": "account-day",
+          "alerts": 4054,
+          "tp": 442,
+          "fp": 3612,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.109028,
+          "precision_lo": 0.099801,
+          "precision_hi": 0.118995,
+          "lift": 33.779,
+          "recall": 0.354735,
+          "recall_lo": 0.328654,
+          "recall_hi": 0.38171,
+          "alerts_per_1k_accounts_per_day": 8.6
+        }
+      },
+      "25": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "velocity_1h",
+          "unusual_hour_for_customer",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 11.0687,
+          "amount_vs_category_norm": 12.7463,
+          "velocity_1h": null,
+          "unusual_hour_for_customer": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 9500,
+          "amount_vs_category_norm": 9417,
+          "velocity_1h": 0,
+          "unusual_hour_for_customer": 0,
+          "new_merchant_category": 0
+        },
+        "spent": 11788,
+        "transaction": {
+          "label": "B without the null",
+          "unit": "transaction",
+          "alerts": 11788,
+          "tp": 2920,
+          "fp": 8868,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.24771,
+          "precision_lo": 0.24,
+          "precision_hi": 0.255584,
+          "lift": 48.738,
+          "recall": 0.473795,
+          "recall_lo": 0.461349,
+          "recall_hi": 0.486274,
+          "alerts_per_1k_accounts_per_day": 25.0
+        },
+        "account_day": {
+          "label": "B without the null",
+          "unit": "account-day",
+          "alerts": 9684,
+          "tp": 1011,
+          "fp": 8673,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.104399,
+          "precision_lo": 0.098465,
+          "precision_hi": 0.110647,
+          "lift": 32.345,
+          "recall": 0.811396,
+          "recall_lo": 0.788731,
+          "recall_hi": 0.832148,
+          "alerts_per_1k_accounts_per_day": 20.54
+        }
+      },
+      "50": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "velocity_1h",
+          "unusual_hour_for_customer",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 7.2346,
+          "amount_vs_category_norm": 12.4219,
+          "velocity_1h": null,
+          "unusual_hour_for_customer": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 15361,
+          "amount_vs_category_norm": 9800,
+          "velocity_1h": 0,
+          "unusual_hour_for_customer": 0,
+          "new_merchant_category": 8522
+        },
+        "spent": 23576,
+        "transaction": {
+          "label": "B without the null",
+          "unit": "transaction",
+          "alerts": 23576,
+          "tp": 3916,
+          "fp": 19660,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.166101,
+          "precision_lo": 0.161405,
+          "precision_hi": 0.170906,
+          "lift": 32.681,
+          "recall": 0.635405,
+          "recall_lo": 0.623307,
+          "recall_hi": 0.647334,
+          "alerts_per_1k_accounts_per_day": 50.0
+        },
+        "account_day": {
+          "label": "B without the null",
+          "unit": "account-day",
+          "alerts": 20253,
+          "tp": 1137,
+          "fp": 19116,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.05614,
+          "precision_lo": 0.053053,
+          "precision_hi": 0.059395,
+          "lift": 17.393,
+          "recall": 0.91252,
+          "recall_lo": 0.895537,
+          "recall_hi": 0.926967,
+          "alerts_per_1k_accounts_per_day": 42.95
+        }
+      }
+    },
+    "C best three": {
+      "10": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 11.1366,
+          "amount_vs_category_norm": null,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 9430,
+          "amount_vs_category_norm": 0,
+          "new_merchant_category": 0
+        },
+        "spent": 4715,
+        "transaction": {
+          "label": "C best three",
+          "unit": "transaction",
+          "alerts": 4715,
+          "tp": 1060,
+          "fp": 3655,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.224814,
+          "precision_lo": 0.213125,
+          "precision_hi": 0.236951,
+          "lift": 44.233,
+          "recall": 0.171994,
+          "recall_lo": 0.162778,
+          "recall_hi": 0.181619,
+          "alerts_per_1k_accounts_per_day": 10.0
+        },
+        "account_day": {
+          "label": "C best three",
+          "unit": "account-day",
+          "alerts": 4054,
+          "tp": 442,
+          "fp": 3612,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.109028,
+          "precision_lo": 0.099801,
+          "precision_hi": 0.118995,
+          "lift": 33.779,
+          "recall": 0.354735,
+          "recall_lo": 0.328654,
+          "recall_hi": 0.38171,
+          "alerts_per_1k_accounts_per_day": 8.6
+        }
+      },
+      "25": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 11.0687,
+          "amount_vs_category_norm": 12.7463,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 9500,
+          "amount_vs_category_norm": 9417,
+          "new_merchant_category": 0
+        },
+        "spent": 11788,
+        "transaction": {
+          "label": "C best three",
+          "unit": "transaction",
+          "alerts": 11788,
+          "tp": 2920,
+          "fp": 8868,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.24771,
+          "precision_lo": 0.24,
+          "precision_hi": 0.255584,
+          "lift": 48.738,
+          "recall": 0.473795,
+          "recall_lo": 0.461349,
+          "recall_hi": 0.486274,
+          "alerts_per_1k_accounts_per_day": 25.0
+        },
+        "account_day": {
+          "label": "C best three",
+          "unit": "account-day",
+          "alerts": 9684,
+          "tp": 1011,
+          "fp": 8673,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.104399,
+          "precision_lo": 0.098465,
+          "precision_hi": 0.110647,
+          "lift": 32.345,
+          "recall": 0.811396,
+          "recall_lo": 0.788731,
+          "recall_hi": 0.832148,
+          "alerts_per_1k_accounts_per_day": 20.54
+        }
+      },
+      "50": {
+        "rules": [
+          "amount_vs_own_history",
+          "amount_vs_category_norm",
+          "new_merchant_category"
+        ],
+        "thresholds": {
+          "amount_vs_own_history": 7.2346,
+          "amount_vs_category_norm": 12.4219,
+          "new_merchant_category": 1.0
+        },
+        "funded_rows": {
+          "amount_vs_own_history": 15361,
+          "amount_vs_category_norm": 9800,
+          "new_merchant_category": 8522
+        },
+        "spent": 23576,
+        "transaction": {
+          "label": "C best three",
+          "unit": "transaction",
+          "alerts": 23576,
+          "tp": 3916,
+          "fp": 19660,
+          "positives": 6163,
+          "n": 1212595,
+          "base_rate": 0.005082,
+          "precision": 0.166101,
+          "precision_lo": 0.161405,
+          "precision_hi": 0.170906,
+          "lift": 32.681,
+          "recall": 0.635405,
+          "recall_lo": 0.623307,
+          "recall_hi": 0.647334,
+          "alerts_per_1k_accounts_per_day": 50.0
+        },
+        "account_day": {
+          "label": "C best three",
+          "unit": "account-day",
+          "alerts": 20253,
+          "tp": 1137,
+          "fp": 19116,
+          "positives": 1246,
+          "n": 386032,
+          "base_rate": 0.003228,
+          "precision": 0.05614,
+          "precision_lo": 0.053053,
+          "precision_hi": 0.059395,
+          "lift": 17.393,
+          "recall": 0.91252,
+          "recall_lo": 0.895537,
+          "recall_hi": 0.926967,
+          "alerts_per_1k_accounts_per_day": 42.95
+        }
+      }
+    }
+  },
+  "comparisons": [],
+  "decision": {
+    "chosen": "C best three",
+    "best_recall": "A all six",
+    "frozen": {
+      "amount_vs_own_history": 11.068705558776855,
+      "amount_vs_category_norm": 12.746322631835938
+    }
+  }
+}
