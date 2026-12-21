@@ -56,6 +56,32 @@ class Panel:
         return {a * 100_000 + d
                 for a, d, f in zip(self.acct, self.day, self.is_fraud) if f}
 
+    def subset(self, mask):
+        """A new Panel holding only the rows where mask is true.
+
+        Used to score one period of a panel that was loaded whole. Features
+        must be computed over the full series so that a card's history
+        carries across the train/holdout boundary -- on 1 July a production
+        system knows what that card did in January -- but only the rows of
+        the period under test may be scored.
+        """
+        q = Panel()
+        q.period = self.period
+        keep = [i for i, m in enumerate(mask) if m]
+        q.acct = array("i", (self.acct[i] for i in keep))
+        q.ts = array("q", (self.ts[i] for i in keep))
+        q.day = array("i", (self.day[i] for i in keep))
+        q.hour = array("B", (self.hour[i] for i in keep))
+        q.amt = array("d", (self.amt[i] for i in keep))
+        q.cat = array("B", (self.cat[i] for i in keep))
+        q.is_fraud = array("B", (self.is_fraud[i] for i in keep))
+        q.dist_km = array("f", (self.dist_km[i] for i in keep))
+        q.categories = self.categories
+        q.accounts = {a: self.accounts[a] for a in set(q.acct)}
+        q.n_days = (max(q.day) - min(q.day) + 1) if keep else 0
+        q.date_min, q.date_max = self.date_min, self.date_max
+        return q, keep
+
     def summary(self):
         return (f"{len(self):,} transactions, {self.n_accounts:,} accounts, "
                 f"{self.date_min} to {self.date_max} ({self.n_days} days), "
