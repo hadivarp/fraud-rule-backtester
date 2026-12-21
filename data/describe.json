@@ -1,25 +1,25 @@
 {
   "as_generated": {
-    "rows": 1740062,
-    "accounts": 999,
+    "rows": 1692761,
+    "accounts": 998,
     "date_min": "2023-01-01",
     "date_max": "2024-12-31",
-    "fraud_rows": 9403,
-    "base_rate": 0.005404,
+    "fraud_rows": 9590,
+    "base_rate": 0.005665,
     "accounts_with_fraud": 983
   },
   "excluded": {
-    "accounts": 131,
-    "fraud_rows": 1314
+    "accounts": 136,
+    "fraud_rows": 1291
   },
   "study": {
-    "rows": 1738748,
-    "accounts": 868,
-    "fraud_rows": 8089,
-    "base_rate": 0.004652
+    "rows": 1691470,
+    "accounts": 862,
+    "fraud_rows": 8299,
+    "base_rate": 0.004906
   },
   "fraud_shape": {
-    "fraud_account_days": 1672,
+    "fraud_account_days": 1679,
     "median_fraud_days_per_account": 2,
     "max_fraud_days_per_account": 2,
     "median_fraud_rows_per_account": 10
@@ -27,186 +27,186 @@
   "by_month": [
     {
       "month": "2023-01",
-      "rows": 49135,
-      "fraud": 271,
-      "rate": 0.005515
+      "rows": 48048,
+      "fraud": 420,
+      "rate": 0.008741
     },
     {
       "month": "2023-02",
-      "rows": 44278,
-      "fraud": 333,
-      "rate": 0.007521
+      "rows": 43618,
+      "fraud": 222,
+      "rate": 0.00509
     },
     {
       "month": "2023-03",
-      "rows": 65580,
-      "fraud": 226,
-      "rate": 0.003446
+      "rows": 63839,
+      "fraud": 265,
+      "rate": 0.004151
     },
     {
       "month": "2023-04",
-      "rows": 65648,
-      "fraud": 388,
-      "rate": 0.00591
+      "rows": 63672,
+      "fraud": 423,
+      "rate": 0.006643
     },
     {
       "month": "2023-05",
-      "rows": 68187,
-      "fraud": 283,
-      "rate": 0.00415
+      "rows": 66299,
+      "fraud": 331,
+      "rate": 0.004993
     },
     {
       "month": "2023-06",
-      "rows": 79976,
-      "fraud": 376,
-      "rate": 0.004701
+      "rows": 77658,
+      "fraud": 248,
+      "rate": 0.003193
     },
     {
       "month": "2023-07",
-      "rows": 83600,
-      "fraud": 388,
-      "rate": 0.004641
+      "rows": 81418,
+      "fraud": 378,
+      "rate": 0.004643
     },
     {
       "month": "2023-08",
-      "rows": 80667,
-      "fraud": 395,
-      "rate": 0.004897
+      "rows": 78313,
+      "fraud": 323,
+      "rate": 0.004124
     },
     {
       "month": "2023-09",
-      "rows": 65738,
-      "fraud": 356,
-      "rate": 0.005415
+      "rows": 64014,
+      "fraud": 375,
+      "rate": 0.005858
     },
     {
       "month": "2023-10",
-      "rows": 65370,
-      "fraud": 254,
-      "rate": 0.003886
+      "rows": 63706,
+      "fraud": 323,
+      "rate": 0.00507
     },
     {
       "month": "2023-11",
-      "rows": 64663,
-      "fraud": 361,
-      "rate": 0.005583
+      "rows": 63138,
+      "fraud": 405,
+      "rate": 0.006415
     },
     {
       "month": "2023-12",
-      "rows": 136300,
-      "fraud": 339,
-      "rate": 0.002487
+      "rows": 131795,
+      "fraud": 318,
+      "rate": 0.002413
     },
     {
       "month": "2024-01",
-      "rows": 48306,
-      "fraud": 545,
-      "rate": 0.011282
+      "rows": 46451,
+      "fraud": 380,
+      "rate": 0.008181
     },
     {
       "month": "2024-02",
-      "rows": 46525,
-      "fraud": 261,
-      "rate": 0.00561
+      "rows": 45505,
+      "fraud": 364,
+      "rate": 0.007999
     },
     {
       "month": "2024-03",
-      "rows": 68148,
-      "fraud": 370,
-      "rate": 0.005429
+      "rows": 66433,
+      "fraud": 369,
+      "rate": 0.005554
     },
     {
       "month": "2024-04",
-      "rows": 62590,
-      "fraud": 313,
-      "rate": 0.005001
+      "rows": 61176,
+      "fraud": 312,
+      "rate": 0.0051
     },
     {
       "month": "2024-05",
-      "rows": 70223,
-      "fraud": 493,
-      "rate": 0.00702
+      "rows": 68190,
+      "fraud": 307,
+      "rate": 0.004502
     },
     {
       "month": "2024-06",
-      "rows": 81660,
-      "fraud": 284,
-      "rate": 0.003478
+      "rows": 79322,
+      "fraud": 400,
+      "rate": 0.005043
     },
     {
       "month": "2024-07",
-      "rows": 80639,
-      "fraud": 215,
-      "rate": 0.002666
+      "rows": 77947,
+      "fraud": 416,
+      "rate": 0.005337
     },
     {
       "month": "2024-08",
-      "rows": 83624,
-      "fraud": 357,
-      "rate": 0.004269
+      "rows": 81525,
+      "fraud": 368,
+      "rate": 0.004514
     },
     {
       "month": "2024-09",
-      "rows": 64120,
-      "fraud": 308,
-      "rate": 0.004803
+      "rows": 62905,
+      "fraud": 352,
+      "rate": 0.005596
     },
     {
       "month": "2024-10",
-      "rows": 64743,
-      "fraud": 312,
-      "rate": 0.004819
+      "rows": 62819,
+      "fraud": 289,
+      "rate": 0.004601
     },
     {
       "month": "2024-11",
-      "rows": 68328,
-      "fraud": 395,
-      "rate": 0.005781
+      "rows": 66513,
+      "fraud": 297,
+      "rate": 0.004465
     },
     {
       "month": "2024-12",
-      "rows": 130700,
-      "fraud": 266,
-      "rate": 0.002035
+      "rows": 127166,
+      "fraud": 414,
+      "rate": 0.003256
     }
   ],
   "december_effect": {
-    "december_rate": 0.002266,
-    "other_months_rate": 0.005085,
-    "december_rows_per_month": 133500,
-    "other_rows_per_month": 66898
+    "december_rate": 0.002827,
+    "other_months_rate": 0.005282,
+    "december_rows_per_month": 129480,
+    "other_rows_per_month": 65114
   },
   "periods": {
     "train": {
-      "rows": 1246594,
-      "accounts": 868,
+      "rows": 1212595,
+      "accounts": 862,
       "days": 547,
-      "fraud_rows": 6236,
-      "base_rate": 0.005002,
-      "fraud_account_days": 1289
+      "fraud_rows": 6163,
+      "base_rate": 0.005082,
+      "fraud_account_days": 1246
     },
     "holdout": {
-      "rows": 492154,
-      "accounts": 868,
+      "rows": 478875,
+      "accounts": 862,
       "days": 184,
-      "fraud_rows": 1853,
-      "base_rate": 0.003765,
-      "fraud_account_days": 383
+      "fraud_rows": 2136,
+      "base_rate": 0.00446,
+      "fraud_account_days": 433
     }
   },
   "power": {
     "transaction": {
-      "positives": 1853,
+      "positives": 2136,
       "ci_at_recall_50": [
-        0.477,
-        0.5225
+        0.4788,
+        0.5212
       ]
     },
     "account-day": {
-      "positives": 383,
+      "positives": 433,
       "ci_at_recall_50": [
-        0.4489,
-        0.5485
+        0.452,
+        0.5457
       ]
     }
   }

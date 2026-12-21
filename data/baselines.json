@@ -1,0 +1,288 @@
+{
+  "period": "train",
+  "rows": 1212595,
+  "fraud": 6163,
+  "accounts": 862,
+  "days": 547,
+  "budgets": [
+    {
+      "target_budget": 5,
+      "threshold": 1197.6,
+      "realised_alerts": 2358,
+      "transaction": {
+        "label": "amount >= 1,197.60",
+        "unit": "transaction",
+        "alerts": 2358,
+        "tp": 38,
+        "fp": 2320,
+        "positives": 6163,
+        "n": 1212595,
+        "base_rate": 0.005082,
+        "precision": 0.016115,
+        "precision_lo": 0.011763,
+        "precision_hi": 0.022041,
+        "lift": 3.171,
+        "recall": 0.006166,
+        "recall_lo": 0.004496,
+        "recall_hi": 0.008451,
+        "alerts_per_1k_accounts_per_day": 5.0
+      },
+      "account_day": {
+        "label": "amount >= 1,197.60",
+        "unit": "account-day",
+        "alerts": 2346,
+        "tp": 37,
+        "fp": 2309,
+        "positives": 1246,
+        "n": 386032,
+        "base_rate": 0.003228,
+        "precision": 0.015772,
+        "precision_lo": 0.011464,
+        "precision_hi": 0.021662,
+        "lift": 4.886,
+        "recall": 0.029695,
+        "recall_lo": 0.02162,
+        "recall_hi": 0.040661,
+        "alerts_per_1k_accounts_per_day": 4.98
+      }
+    },
+    {
+      "target_budget": 10,
+      "threshold": 965.42,
+      "realised_alerts": 4715,
+      "transaction": {
+        "label": "amount >= 965.42",
+        "unit": "transaction",
+        "alerts": 4715,
+        "tp": 1086,
+        "fp": 3629,
+        "positives": 6163,
+        "n": 1212595,
+        "base_rate": 0.005082,
+        "precision": 0.230329,
+        "precision_lo": 0.218533,
+        "precision_hi": 0.242563,
+        "lift": 45.318,
+        "recall": 0.176213,
+        "recall_lo": 0.166903,
+        "recall_hi": 0.185926,
+        "alerts_per_1k_accounts_per_day": 10.0
+      },
+      "account_day": {
+        "label": "amount >= 965.42",
+        "unit": "account-day",
+        "alerts": 4195,
+        "tp": 598,
+        "fp": 3597,
+        "positives": 1246,
+        "n": 386032,
+        "base_rate": 0.003228,
+        "precision": 0.142551,
+        "precision_lo": 0.132298,
+        "precision_hi": 0.153458,
+        "lift": 44.165,
+        "recall": 0.479936,
+        "recall_lo": 0.4523,
+        "recall_hi": 0.507695,
+        "alerts_per_1k_accounts_per_day": 8.9
+      }
+    },
+    {
+      "target_budget": 25,
+      "threshold": 592.42,
+      "realised_alerts": 11788,
+      "transaction": {
+        "label": "amount >= 592.42",
+        "unit": "transaction",
+        "alerts": 11788,
+        "tp": 2927,
+        "fp": 8861,
+        "positives": 6163,
+        "n": 1212595,
+        "base_rate": 0.005082,
+        "precision": 0.248303,
+        "precision_lo": 0.240587,
+        "precision_hi": 0.256184,
+        "lift": 48.855,
+        "recall": 0.474931,
+        "recall_lo": 0.462483,
+        "recall_hi": 0.48741,
+        "alerts_per_1k_accounts_per_day": 25.0
+      },
+      "account_day": {
+        "label": "amount >= 592.42",
+        "unit": "account-day",
+        "alerts": 9697,
+        "tp": 1016,
+        "fp": 8681,
+        "positives": 1246,
+        "n": 386032,
+        "base_rate": 0.003228,
+        "precision": 0.104775,
+        "precision_lo": 0.098835,
+        "precision_hi": 0.111028,
+        "lift": 32.461,
+        "recall": 0.815409,
+        "recall_lo": 0.792909,
+        "recall_hi": 0.83597,
+        "alerts_per_1k_accounts_per_day": 20.57
+      }
+    },
+    {
+      "target_budget": 50,
+      "threshold": 348.77,
+      "realised_alerts": 23576,
+      "transaction": {
+        "label": "amount >= 348.77",
+        "unit": "transaction",
+        "alerts": 23576,
+        "tp": 3195,
+        "fp": 20381,
+        "positives": 6163,
+        "n": 1212595,
+        "base_rate": 0.005082,
+        "precision": 0.135519,
+        "precision_lo": 0.131209,
+        "precision_hi": 0.139948,
+        "lift": 26.664,
+        "recall": 0.518416,
+        "recall_lo": 0.505934,
+        "recall_hi": 0.530876,
+        "alerts_per_1k_accounts_per_day": 50.0
+      },
+      "account_day": {
+        "label": "amount >= 348.77",
+        "unit": "account-day",
+        "alerts": 20549,
+        "tp": 1047,
+        "fp": 19502,
+        "positives": 1246,
+        "n": 386032,
+        "base_rate": 0.003228,
+        "precision": 0.050951,
+        "precision_lo": 0.048028,
+        "precision_hi": 0.054043,
+        "lift": 15.786,
+        "recall": 0.840289,
+        "recall_lo": 0.818906,
+        "recall_hi": 0.85958,
+        "alerts_per_1k_accounts_per_day": 43.58
+      }
+    },
+    {
+      "target_budget": 100,
+      "threshold": 227.85,
+      "realised_alerts": 47157,
+      "transaction": {
+        "label": "amount >= 227.85",
+        "unit": "transaction",
+        "alerts": 47157,
+        "tp": 4656,
+        "fp": 42501,
+        "positives": 6163,
+        "n": 1212595,
+        "base_rate": 0.005082,
+        "precision": 0.098734,
+        "precision_lo": 0.096074,
+        "precision_hi": 0.101459,
+        "lift": 19.426,
+        "recall": 0.755476,
+        "recall_lo": 0.744589,
+        "recall_hi": 0.766045,
+        "alerts_per_1k_accounts_per_day": 100.01
+      },
+      "account_day": {
+        "label": "amount >= 227.85",
+        "unit": "account-day",
+        "alerts": 40162,
+        "tp": 1205,
+        "fp": 38957,
+        "positives": 1246,
+        "n": 386032,
+        "base_rate": 0.003228,
+        "precision": 0.030003,
+        "precision_lo": 0.028379,
+        "precision_hi": 0.031717,
+        "lift": 9.296,
+        "recall": 0.967095,
+        "recall_lo": 0.955666,
+        "recall_hi": 0.975653,
+        "alerts_per_1k_accounts_per_day": 85.18
+      }
+    }
+  ],
+  "amount_bands": [
+    {
+      "lo": 0,
+      "hi": 100,
+      "rows": 991754,
+      "fraud": 1335,
+      "fraud_share": 0.001346
+    },
+    {
+      "lo": 100,
+      "hi": 200,
+      "rows": 146749,
+      "fraud": 137,
+      "fraud_share": 0.000934
+    },
+    {
+      "lo": 200,
+      "hi": 350,
+      "rows": 50619,
+      "fraud": 1505,
+      "fraud_share": 0.029732
+    },
+    {
+      "lo": 350,
+      "hi": 600,
+      "rows": 11888,
+      "fraud": 261,
+      "fraud_share": 0.021955
+    },
+    {
+      "lo": 600,
+      "hi": 800,
+      "rows": 4029,
+      "fraud": 603,
+      "fraud_share": 0.149665
+    },
+    {
+      "lo": 800,
+      "hi": 1000,
+      "rows": 3368,
+      "fraud": 1504,
+      "fraud_share": 0.446556
+    },
+    {
+      "lo": 1000,
+      "hi": 1200,
+      "rows": 1845,
+      "fraud": 784,
+      "fraud_share": 0.424932
+    },
+    {
+      "lo": 1200,
+      "hi": 1500,
+      "rows": 901,
+      "fraud": 34,
+      "fraud_share": 0.037736
+    },
+    {
+      "lo": 1500,
+      "hi": 2000,
+      "rows": 691,
+      "fraud": 0,
+      "fraud_share": 0.0
+    },
+    {
+      "lo": 2000,
+      "hi": null,
+      "rows": 751,
+      "fraud": 0,
+      "fraud_share": 0.0
+    }
+  ],
+  "fraud_amount_max": 1377.6,
+  "legit_amount_max": 24322.36
+}

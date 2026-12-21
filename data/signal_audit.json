@@ -1,0 +1,87 @@
+{
+  "period": "train",
+  "rows": 1212595,
+  "fraud": 6163,
+  "features": [
+    {
+      "name": "amount_vs_own_history",
+      "description": "amount against the card's own prior amounts",
+      "auc": 0.8956,
+      "auc_lo": 0.8903,
+      "auc_hi": 0.9008,
+      "fraud_median": 3.2645,
+      "legit_median": 0.4448,
+      "verdict": "strong"
+    },
+    {
+      "name": "amount_vs_category_norm",
+      "description": "amount against the merchant category's norm",
+      "auc": 0.8813,
+      "auc_lo": 0.8758,
+      "auc_hi": 0.8868,
+      "fraud_median": 8.6015,
+      "legit_median": 0.6729,
+      "verdict": "strong"
+    },
+    {
+      "name": "velocity_1h",
+      "description": "prior transactions on this card in the last hour",
+      "auc": 0.6444,
+      "auc_lo": 0.6369,
+      "auc_hi": 0.6518,
+      "fraud_median": 1.0,
+      "legit_median": 0.0,
+      "verdict": "weak"
+    },
+    {
+      "name": "velocity_24h",
+      "description": "prior transactions on this card in the last day",
+      "auc": 0.505,
+      "auc_lo": 0.4978,
+      "auc_hi": 0.5123,
+      "fraud_median": 3.0,
+      "legit_median": 3.0,
+      "verdict": "NONE -- interval contains 0.5"
+    },
+    {
+      "name": "distance_from_home",
+      "description": "kilometres from the cardholder's home",
+      "auc": 0.507,
+      "auc_lo": 0.4997,
+      "auc_hi": 0.5142,
+      "fraud_median": 79.3939,
+      "legit_median": 78.5583,
+      "verdict": "NONE -- interval contains 0.5"
+    },
+    {
+      "name": "unusual_hour_for_customer",
+      "description": "hour, against this card's own prior hours",
+      "auc": 0.671,
+      "auc_lo": 0.6636,
+      "auc_hi": 0.6785,
+      "fraud_median": 3.3316,
+      "legit_median": 2.8258,
+      "verdict": "moderate"
+    },
+    {
+      "name": "new_merchant_category",
+      "description": "category this card has never used before",
+      "auc": 0.6272,
+      "auc_lo": 0.6197,
+      "auc_hi": 0.6347,
+      "fraud_median": 0.0,
+      "legit_median": 0.0,
+      "verdict": "weak"
+    },
+    {
+      "name": "amount_raw",
+      "description": "raw amount (not a rule; the baseline's feature)",
+      "auc": 0.8324,
+      "auc_lo": 0.8261,
+      "auc_hi": 0.8387,
+      "fraud_median": 401.99,
+      "legit_median": 48.75,
+      "verdict": "strong"
+    }
+  ]
+}
