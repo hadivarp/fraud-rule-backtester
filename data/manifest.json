@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-21T06:39:42+00:00",
+  "generator_repo": "https://github.com/namebrandon/Sparkov_Data_Generation.git",
+  "generator_commit": "b5eb45c89d36f2aa4ef16044a42945bed8b96d93",
+  "generator_licence": "MIT, Copyright (c) 2016-2022 Brandon Harris",
+  "generator_deps": {
+    "Faker": "40.83.0",
+    "numpy": "2.5.5"
+  },
+  "python": "3.14.7",
+  "seed": 20261221,
+  "n_customers": 1000,
+  "start_date": "01-01-2023",
+  "end_date": "12-31-2024",
+  "csv_files": 61,
+  "csv_bytes": 544971458,
+  "generate_seconds": 28.1,
+  "rows": 1740062,
+  "accounts": 999,
+  "date_min": "2023-01-01",
+  "date_max": "2024-12-31",
+  "fraud_rows": 9403,
+  "fraud_rate": 0.005404,
+  "accounts_with_fraud": 983,
+  "duplicate_trans_num": 0,
+  "db_bytes": 364568576,
+  "eligible_rows": 1738748,
+  "eligible_accounts": 868,
+  "eligible_fraud_rows": 8089,
+  "eligible_base_rate": 0.004652,
+  "excluded_accounts_no_legit_txns": 131
+}
