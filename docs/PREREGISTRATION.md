@@ -41,34 +41,84 @@ simplicity. The three dropped rules are not being judged harshly — they are
 outbid: every alert they would raise is one the funded rules would rather spend
 elsewhere.
 
-## The decision rule for the holdout
+## The primary comparison
 
-Two comparisons, both at a **matched budget**, both decided by the same test.
+**One** comparison decides this study. Everything else is secondary and is
+labelled as such wherever it is reported.
 
-> **C1 (logistic regression) beats the frozen rule set only if its account-day
-> recall on the holdout is higher AND the Wilson 95% intervals do not overlap.
-> Otherwise it is a tie and the rules stand.**
->
-> **The frozen rule set beats B0 (single amount threshold) only on the same
-> test.**
->
-> A tie or a loss is the published finding. Nothing is re-fitted, re-featurised,
-> re-thresholded or re-chosen in response to a holdout number.
+> **Primary: account-day (case) recall on the holdout, at the budget of 25
+> alerts per 1,000 accounts per day, between three methods — the frozen rule
+> set, B0 (single amount threshold), and C1 (logistic regression).**
 
-Matched budget means: B0 and C1 are each given the alert budget the frozen rule
-set actually spends on the holdout, not the 25 it was tuned to. The frozen
-thresholds are applied unchanged, so the realised holdout budget is whatever
-those thresholds cost on holdout traffic; B0 and C1 are then tuned on
-**training** rows to spend that same amount.
+Budgets of 10 and 50 are **secondary**. Transaction-level metrics are
+**secondary**. A secondary result cannot overturn the primary one, and will not
+be presented as if it could.
+
+### The test, and what counts as a tie
+
+A paired bootstrap over **accounts**, because accounts are the independent unit
+here: an account's transactions and its single fraud burst move together, so
+resampling transactions would treat one compromise as many.
+
+1. Resample the holdout's accounts with replacement, 10,000 times, using a
+   fixed seed recorded in the results file.
+2. In each replicate, compute each method's case recall over the resampled
+   accounts — the same resampled accounts for every method, which is what makes
+   it paired.
+3. For each pair of methods, take the 2.5th and 97.5th percentiles of the
+   per-replicate difference in case recall.
+
+> **A beats B only if the 95% percentile interval of (recall A − recall B)
+> excludes zero and the point estimate favours A. Otherwise the result is a
+> tie.**
+
+A tie or a loss is the published finding. Nothing is re-fitted, re-featurised,
+re-thresholded or re-chosen in response to a holdout number.
+
+This supersedes the earlier non-overlapping-Wilson-intervals rule; see the
+revision note at the end. Wilson intervals are still reported for every rate,
+but they are descriptive. Comparing two methods by whether their separate
+intervals overlap is the wrong test — it ignores that both are measured on the
+same accounts and is needlessly conservative.
+
+## Thresholds are fixed from training, and budgets are allowed to differ
+
+Every threshold is chosen on training rows and applied to the holdout
+unchanged:
+
+| Method | Threshold, fixed on training |
+| --- | --- |
+| Frozen rules | `amt_robust_z_customer > 11.068706`, `amt_robust_z_category > 12.746323` |
+| B0 | `amount >= 592.42` — the value that spends 25.0 per 1,000 accounts per day on training |
+| C1 | score threshold set on training to spend 25 per 1,000 accounts per day |
+
+On the holdout, **each method spends whatever its fixed threshold happens to
+cost**, and that realised budget is reported for each. They will not be
+identical: holdout traffic is not training traffic, and a threshold that bought
+25 alerts per 1,000 accounts per day in one period need not in another.
+
+If the realised budgets differ, a **budget-rematched** comparison is reported as
+**secondary** — each method retuned to spend the same amount on the holdout.
+That retuning uses holdout rows to pick thresholds, which is exactly the thing
+the primary comparison exists to avoid, so it can only ever be a diagnostic for
+whether a budget gap explains a result. It cannot decide anything.
 
 ## What will be measured
 
-- Primary: account-day recall at the matched budget, with Wilson 95% intervals.
-- Secondary: transaction-level recall, precision and lift, same budget.
-- **Lift beside every precision**, with the period's base rate printed. The
-  base rate falls 12% from training to holdout for reasons unrelated to rule
-  quality, so precision alone cannot be compared across the two.
-- The alert budget actually realised, not the one targeted.
+- **Primary:** case recall at budget 25, paired bootstrap, as above.
+- Secondary: case recall at budgets 10 and 50; transaction-level precision,
+  recall and lift; the budget-rematched comparison if budgets diverge.
+- **Lift beside every precision**, with the period's base rate printed next to
+  it. This matters more on the holdout than anywhere else: the holdout runs
+  July to December and therefore contains **December**, the generator's
+  high-volume month, where legitimate volume roughly doubles and the base rate
+  falls to 0.283% against 0.528% in other months. Precision will fall for that
+  reason alone. Lift is what separates a worse rule from a rarer fraud.
+- The alert budget each method actually realises, against the 25 it was tuned
+  to.
+- The git commit hash of this file, recorded in the results file, so the
+  version of the pre-registration that the run was held to is identifiable
+  rather than asserted.
 
 ## Declared in advance
 
@@ -91,9 +141,43 @@ those thresholds cost on holdout traffic; B0 and C1 are then tuned on
 
 ## Robustness checks, declared now
 
+All secondary.
+
 1. Repeat the headline with the 136 excluded accounts **kept**, to show the
    exclusion does not drive the result.
 2. Repeat at budgets of 10 and 50 as well as 25, to show the conclusion is not
    an artefact of one budget.
-3. Report the frozen set's realised holdout budget against its training budget,
+3. Report each method's realised holdout budget against its training budget,
    so any drift in what the thresholds cost is visible rather than hidden.
+4. The budget-rematched comparison, if realised budgets diverge.
+
+---
+
+## Revision note — 21 December 2026, before any holdout scoring
+
+This file was first committed as `3e8ca3aa334261e6795997d39391567b71278e76`.
+It was revised once, in the commit that contains this note. At the time of the
+revision no holdout row had been scored by anything: `evaluate_holdout.py` did
+not exist, and `git log` shows it first appearing afterwards.
+
+What changed:
+
+- **A single primary comparison was named** — case recall at budget 25 — with
+  budgets 10 and 50 and all transaction-level metrics demoted to secondary.
+  The first version listed several comparisons without ranking them, which
+  would have left room to lead with whichever one looked best.
+- **The test changed** from "Wilson 95% intervals do not overlap" to a paired
+  bootstrap over accounts, with the tie condition stated as an interval on the
+  *difference*. Non-overlap of two separate intervals is the wrong comparison
+  for two methods measured on the same accounts.
+- **Budget divergence was addressed explicitly**: thresholds are fixed from
+  training, each method's realised holdout budget is reported, and any
+  budget-rematched comparison is secondary and labelled as a diagnostic,
+  because rematching requires choosing thresholds on holdout rows.
+- **The December effect was called out** as the reason lift is printed beside
+  every precision on the holdout.
+- **The commit hash of this file** is now required in the results file.
+
+The original text is in git history at the hash above. It is superseded rather
+than hidden, so that what was promised beforehand, and when it changed, stays
+checkable.
