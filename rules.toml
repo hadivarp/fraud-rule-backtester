@@ -1,0 +1,82 @@
+# The rule set.
+#
+# This file is the thing to read first. Every alert this project produces
+# comes from one of these six rules, and nothing else is consulted.
+#
+# Each rule is: take one point-in-time feature, compare it to one threshold.
+# No rule may fire before the card has `warmup` prior transactions, because a
+# card with no history has no "usual" to be unusual against.
+#
+# Thresholds here are round, legible starting values chosen on training data.
+# Evening three sweeps them against an alert budget; this file is what gets
+# swept, and the shadow-mode diff reports what changing any one of them does.
+#
+# Features are defined in src/features.py. Operators: ">", ">=", "==".
+
+[[rule]]
+id          = "amount_vs_own_history"
+description = "Amount far above what this card normally spends"
+rationale   = """A card's own median and interquartile range, from its prior
+transactions only. Signed, not absolute: an unusually small purchase is not
+what this rule is for."""
+feature     = "amt_robust_z_customer"
+op          = ">"
+threshold   = 4.0
+warmup      = 30
+
+[[rule]]
+id          = "amount_vs_category_norm"
+description = "Amount out of line with what this merchant category usually costs"
+rationale   = """Two-sided, because fraud in this data runs high in most
+categories and low in others -- unusually cheap fuel is as much a signal as an
+expensive one. Norms are fitted on training rows and frozen."""
+feature     = "amt_robust_z_category"
+op          = ">"
+threshold   = 8.0
+warmup      = 0
+
+[[rule]]
+id          = "velocity_1h"
+description = "Several transactions on the same card within an hour"
+rationale   = """Counts prior transactions in a trailing 60 minutes. The
+24-hour version was measured as a null on this data and is not included: an
+ordinary card here transacts several times a day anyway."""
+feature     = "velocity_1h"
+op          = ">="
+threshold   = 3.0
+warmup      = 0
+
+[[rule]]
+id          = "distance_from_home"
+description = "Merchant far from the cardholder's home location"
+rationale   = """Expected to find nothing. The generator draws every merchant
+coordinate uniformly around the cardholder's home with no regard to fraud, so
+this rule is published as a measured null rather than quietly dropped. See
+docs/LIMITATIONS.md section 5."""
+feature     = "home_distance_km"
+op          = ">"
+threshold   = 120.0
+warmup      = 0
+
+[[rule]]
+id          = "unusual_hour_for_customer"
+description = "Transaction at an hour this cardholder rarely uses"
+rationale   = """Scored against the card's own prior hours, not a fixed
+overnight window. A fixed window would score better here, which is precisely
+why it is not used: it would be fitted to the generator's night-shifted fraud
+profile rather than to the idea of an unusual hour."""
+feature     = "hour_surprise"
+op          = ">"
+threshold   = 4.0
+warmup      = 30
+
+[[rule]]
+id          = "new_merchant_category"
+description = "A merchant category this card has never used before"
+rationale   = """Binary. Confounded by history length -- a card seen for two
+weeks has more unused categories than one seen for a year -- which the warm-up
+reduces but does not remove."""
+feature     = "new_merchant_category"
+op          = "=="
+threshold   = 1.0
+warmup      = 30

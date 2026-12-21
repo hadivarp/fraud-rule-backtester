@@ -4,16 +4,17 @@
 # No API keys, no accounts, no Kaggle login. The only network access is a
 # single clone of the MIT-licensed generator at a pinned commit.
 #
-# Nothing in src/ imports a third-party package. Faker and numpy are the
-# generator's own dependencies and live in a throwaway venv under vendor/.
+# The analysis imports no third-party package. Faker and numpy are the
+# generator's own dependencies, used only by src/sparkov_driver.py, which runs
+# under a throwaway venv in vendor/ and never under this interpreter.
 
 PY := cd src && PYTHONPATH=. python3
 
-.PHONY: reproduce data describe audit baselines clean distclean
+.PHONY: reproduce data describe audit baselines rules clean distclean
 
-reproduce: data describe audit baselines
+reproduce: data describe audit baselines rules
 	@echo
-	@echo "Evening 1 complete."
+	@echo "Rebuilt every published number."
 
 ## 1. fetch the pinned generator and produce the study dataset
 data:
@@ -32,8 +33,13 @@ audit:
 baselines:
 	$(PY) run_baselines.py
 
+## the rule set: per-rule and combined metrics, training data only
+rules:
+	$(PY) run_rules.py
+
 clean:
-	rm -f data/fraud.db data/describe.json data/signal_audit.json data/baselines.json
+	rm -f data/fraud.db data/describe.json data/signal_audit.json \
+	      data/baselines.json data/rules_train.json data/category_norms.json
 
 ## also discard the 545 MB of generated CSVs and the vendored generator
 distclean: clean

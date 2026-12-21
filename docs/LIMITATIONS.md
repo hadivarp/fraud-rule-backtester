@@ -162,16 +162,37 @@ The flip side is that account-day numbers depend on this burst structure. Fraud
 spread thinly over weeks — which happens in reality — would score very
 differently, and this data cannot say how.
 
-## 10. The audit's category norms are computed in sample — evening 1
+## 10. Category norms are fitted on traffic that contains fraud — evening 1
 
 `signal_audit.py` scores the category-norm feature using medians taken from the
 same training rows it scores, fraud included. This slightly raises each
 category's norm and therefore slightly *reduces* measured separation, so the
-reported AUC of 0.881 is conservative rather than flattering. The rule built in
-evening 2 fits its norms on training rows only and applies them unchanged to
-the holdout.
+reported AUC of 0.881 is conservative rather than flattering.
 
-## 11. The generator's own entry point is not reproducible — evening 1
+The `amount_vs_category_norm` rule built in evening 2 fits its norms on
+training rows only, writes them to `data/category_norms.json`, and applies them
+unchanged thereafter. It also fits them over **all** training rows rather than
+legitimate ones only, deliberately: a team deriving category norms in
+production sees unlabelled traffic. Using the labels would make the rule depend
+on already knowing the answer, and the project would be measuring something it
+could not deploy.
+
+## 11. The warm-up silences the history rules on new cards — evening 2
+
+Three of the six rules compare a transaction against the card's own past, and
+none may fire until the card has 30 prior transactions. On this data that
+leaves 1,186,735 of 1,212,595 training rows (97.9%) scoreable, so the cost is
+small — but it is not zero, and it is not evenly distributed. The rows it
+silences are a card's first fortnight, which is exactly when a real programme
+sees application fraud and account takeover on newly issued cards.
+
+Without the warm-up those rules fire on nearly every early transaction, because
+a card with four prior purchases has no stable median to be unusual against.
+Both behaviours are wrong; the warm-up picks the one that fails quietly rather
+than loudly, and this entry records that a whole class of fraud is therefore
+outside what these rules can catch.
+
+## 12. The generator's own entry point is not reproducible — evening 1
 
 `datagen.py` accepts a `-seed` flag, but it reaches only `Faker.seed()` inside
 `datagen_customer`. The stdlib `random` and `numpy.random` streams that decide
@@ -191,7 +212,7 @@ The cost is wall-clock: single-process generation takes about 30 seconds for
 1.7 million rows instead of the pool's 28, which is not a cost worth caring
 about.
 
-## 12. The generator is unmaintained — evening 1
+## 13. The generator is unmaintained — evening 1
 
 Last pushed June 2022. It is pinned to commit `b5eb45c89d36f2aa4ef16044a42945bed8b96d93`
 and nothing is vendored into this repository, so the dataset cannot drift. Its

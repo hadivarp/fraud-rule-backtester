@@ -1,0 +1,72 @@
+{
+  "entertainment": {
+    "median": 33.22,
+    "n": 123001,
+    "scale": 52.9133
+  },
+  "food_dining": {
+    "median": 33.07,
+    "n": 127852,
+    "scale": 52.0089
+  },
+  "gas_transport": {
+    "median": 58.8,
+    "n": 146814,
+    "scale": 36.2787
+  },
+  "grocery_net": {
+    "median": 63.41,
+    "n": 70306,
+    "scale": 38.8658
+  },
+  "grocery_pos": {
+    "median": 61.68,
+    "n": 158155,
+    "scale": 47.3165
+  },
+  "health_fitness": {
+    "median": 35.44,
+    "n": 85897,
+    "scale": 51.0452
+  },
+  "home": {
+    "median": 40.99,
+    "n": 23552,
+    "scale": 49.0734
+  },
+  "kids_pets": {
+    "median": 23.32,
+    "n": 149,
+    "scale": 194.8925
+  },
+  "misc_net": {
+    "median": 58.11,
+    "n": 75773,
+    "scale": 56.5678
+  },
+  "misc_pos": {
+    "median": 47.67,
+    "n": 110788,
+    "scale": 62.2535
+  },
+  "personal_care": {
+    "median": 22.88,
+    "n": 191,
+    "scale": 198.6138
+  },
+  "shopping_net": {
+    "median": 33.95,
+    "n": 123037,
+    "scale": 53.8844
+  },
+  "shopping_pos": {
+    "median": 35.24,
+    "n": 166986,
+    "scale": 54.2254
+  },
+  "travel": {
+    "median": 765.64,
+    "n": 94,
+    "scale": 702.3499
+  }
+}
