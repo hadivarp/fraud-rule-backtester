@@ -14,6 +14,7 @@ import sys
 from collections import Counter
 
 import config
+import split
 
 SCHEMA = """
 DROP TABLE IF EXISTS txn;
@@ -26,10 +27,16 @@ CREATE TABLE account (
     city_pop   INTEGER NOT NULL,
     state      TEXT NOT NULL,
     profile    TEXT NOT NULL,
+    -- counts over the TRAINING period only: eligibility is decided there and
+    -- applied unchanged to the holdout.
     legit_txns INTEGER NOT NULL DEFAULT 0,
     fraud_txns INTEGER NOT NULL DEFAULT 0,
-    -- 0 for accounts with no legitimate transactions at all; see the note in
-    -- eligibility() below and docs/LIMITATIONS.md.
+    -- the same counts over the whole series, kept only so the two can be
+    -- compared; nothing decides anything on them.
+    legit_txns_all INTEGER NOT NULL DEFAULT 0,
+    fraud_txns_all INTEGER NOT NULL DEFAULT 0,
+    -- 0 for accounts with no legitimate transactions in training; see the
+    -- note in eligibility() below and docs/LIMITATIONS.md.
     eligible   INTEGER NOT NULL DEFAULT 1
 );
 
@@ -103,23 +110,47 @@ def eligibility(con):
     classes perfectly, and would be measuring a config value rather than a
     fraud pattern. The rows stay in the database so the exclusion can be
     reversed in one line for the robustness check.
+
+    The decision is made on **training rows only** and the resulting flag is
+    applied unchanged to the holdout. An account's eligibility must not depend
+    on anything it does after the split date, or the exclusion itself becomes a
+    way of looking at the holdout. The whole-series counts are stored next to
+    the training counts purely so the two can be compared, and the comparison
+    is printed: if the generator's mechanism is what it appears to be, an
+    account with no legitimate transactions in training has none anywhere, and
+    the two sets agree exactly.
     """
     con.execute("""
         UPDATE account SET
             legit_txns = coalesce((SELECT sum(1 - t.is_fraud) FROM txn t
-                                   WHERE t.cc_num = account.cc_num), 0),
+                                   WHERE t.cc_num = account.cc_num
+                                     AND t.trans_date <= ?), 0),
             fraud_txns = coalesce((SELECT sum(t.is_fraud) FROM txn t
-                                   WHERE t.cc_num = account.cc_num), 0)
-    """)
+                                   WHERE t.cc_num = account.cc_num
+                                     AND t.trans_date <= ?), 0),
+            legit_txns_all = coalesce((SELECT sum(1 - t.is_fraud) FROM txn t
+                                       WHERE t.cc_num = account.cc_num), 0),
+            fraud_txns_all = coalesce((SELECT sum(t.is_fraud) FROM txn t
+                                       WHERE t.cc_num = account.cc_num), 0)
+    """, (split.TRAIN_END, split.TRAIN_END))
     con.execute("UPDATE account SET eligible = (legit_txns > 0)")
 
-    excluded, rows = con.execute(
-        "SELECT count(*), coalesce(sum(fraud_txns), 0) FROM account WHERE eligible = 0"
+    # Would deciding on the whole series have given a different answer?
+    disagree = con.execute(
+        "SELECT count(*) FROM account WHERE (legit_txns > 0) != (legit_txns_all > 0)"
+    ).fetchone()[0]
+    print(f"eligibility decided on training rows through {split.TRAIN_END};"
+          f" {disagree} account(s) would differ if decided on the whole series")
+
+    excluded, in_train, overall = con.execute(
+        "SELECT count(*), coalesce(sum(fraud_txns), 0),"
+        " coalesce(sum(fraud_txns_all), 0) FROM account WHERE eligible = 0"
     ).fetchone()
     total = con.execute("SELECT count(*) FROM account").fetchone()[0]
     if excluded:
         print(f"excluded {excluded} of {total} accounts ({excluded/total:.1%}) with no"
-              f" legitimate transactions, carrying {rows:,} fraudulent rows")
+              f" legitimate transactions in training, carrying {overall:,} fraudulent"
+              f" rows overall ({in_train:,} of them in training)")
         for profile, n in con.execute(
                 "SELECT profile, count(*) FROM account WHERE eligible = 0"
                 " GROUP BY 1 ORDER BY 2 DESC"):

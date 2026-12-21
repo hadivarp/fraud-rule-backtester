@@ -79,6 +79,16 @@ classes almost perfectly while measuring a configuration value rather than a
 fraud pattern. The rows remain in the database and the exclusion is one line to
 reverse, so the robustness check can report what keeping them would have done.
 
+**The exclusion is decided on training rows only** — an account is ineligible
+if it has no legitimate transactions on or before 2024-06-30 — and the flag is
+then applied unchanged to the holdout. An account's eligibility must not depend
+on anything it does after the split date, or the exclusion becomes a way of
+looking at the holdout. `ingest.py` also stores the whole-series counts and
+prints how many accounts the two rules disagree on: it is **0**, which is what
+the generator's mechanism predicts, since a customer whose multiplier was drawn
+as zero never shops in either period. The agreement is a check, not the
+justification; the training-only rule is what the study uses.
+
 ## 5. The distance rule cannot work on this data — evening 1
 
 Measured AUC 0.5070, 95% interval 0.4997–0.5142 — an interval that includes

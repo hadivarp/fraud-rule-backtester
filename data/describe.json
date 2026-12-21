@@ -10,7 +10,7 @@
   },
   "excluded": {
     "accounts": 136,
-    "fraud_rows": 1291
+    "fraud_rows": 988
   },
   "study": {
     "rows": 1691470,
