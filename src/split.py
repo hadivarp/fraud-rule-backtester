@@ -21,13 +21,26 @@ HOLDOUT_START = "2024-07-01"
 # docs/PRIOR-KNOWLEDGE.md. It may not score anything.
 _MAY_READ_HOLDOUT = {"describe", "evaluate_holdout"}
 
+# Modules that only pass a request along. The guard looks past them to find
+# the script that actually wanted the rows, so that routing a read through
+# panel.load() is not a way around it.
+_PLUMBING = {"split", "panel"}
+
+
+def _caller():
+    for frame in inspect.stack()[1:]:
+        name = Path(frame.filename).stem
+        if name not in _PLUMBING:
+            return name
+    return "unknown"
+
 
 def train_where(alias="txn"):
     return f"{alias}.trans_date <= '{TRAIN_END}'"
 
 
 def holdout_where(alias="txn"):
-    caller = Path(inspect.stack()[1].filename).stem
+    caller = _caller()
     if caller not in _MAY_READ_HOLDOUT:
         raise RuntimeError(
             f"{caller}.py asked for holdout rows. The holdout is opened once, by "
@@ -42,8 +55,7 @@ def period_where(period, alias="txn"):
     if period == "train":
         return train_where(alias)
     if period == "holdout":
-        # Re-dispatch so the stack frame the guard inspects is the real caller's.
-        caller = Path(inspect.stack()[1].filename).stem
+        caller = _caller()
         if caller not in _MAY_READ_HOLDOUT:
             raise RuntimeError(
                 f"{caller}.py asked for holdout rows via period_where(). "
@@ -51,5 +63,14 @@ def period_where(period, alias="txn"):
             )
         return f"{alias}.trans_date >= '{HOLDOUT_START}'"
     if period == "all":
+        # "all" includes the holdout, so it is guarded exactly like "holdout".
+        # evaluate_holdout.py needs it: features must be computed over the
+        # whole series for a card's history to carry across the boundary.
+        caller = _caller()
+        if caller not in _MAY_READ_HOLDOUT:
+            raise RuntimeError(
+                f"{caller}.py asked for the whole series, which contains the "
+                f"holdout. See the note in split.py."
+            )
         return "1 = 1"
     raise ValueError(f"unknown period {period!r}")
