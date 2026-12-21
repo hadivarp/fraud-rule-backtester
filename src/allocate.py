@@ -144,7 +144,11 @@ class Ladder:
     def threshold_after(self, k):
         """The threshold that admits exactly the first k rows."""
         if self.binary:
-            return self.rule.threshold
+            # A binary rule that was never bought is off, not on. Returning
+            # its nominal threshold regardless of position once wrote
+            # "new_merchant_category: 1.0" into an allocation that had not
+            # funded it, which switched an unpaid rule on downstream.
+            return self.rule.threshold if k > 0 else float("inf")
         if k <= 0:
             return float("inf")
         if k >= len(self.order):
@@ -200,34 +204,46 @@ def allocate(rules, feats, panel, target_alerts, stride=STRIDE):
 
         margin, rule_id, new = best
         L = ladders[rule_id]
+        seg_end = L.envelope[L.vertex + 1][0]
         bought = 0
-        for i in new:
-            if spent >= target_alerts:
-                break
-            union[i] = 1
-            spent += 1
-            bought += 1
-        if bought == len(new):
+        # Advance the ladder position in step with what is actually paid for.
+        # Deriving the position afterwards was the bug: by then every row
+        # just bought is in the union, so a walk looking for unpaid rows
+        # skips straight past them and lands about twice as far down. At a
+        # budget of 10 that recorded a threshold admitting 9,430 rows when
+        # 4,715 had been paid for.
+        while L.pos < seg_end and spent < target_alerts:
+            i = L.order[L.pos]
+            L.pos += 1
+            if not union[i]:
+                union[i] = 1
+                spent += 1
+                bought += 1
+        if L.pos >= seg_end:
             L.vertex += 1
-            L.pos = L.envelope[L.vertex][0]
         else:
-            # budget ran out inside the segment: stop at the last tie boundary
-            # we could actually pay for, so the threshold stays deployable
-            start = L.envelope[L.vertex][0]
-            paid = 0
-            k = start
-            while k < len(L.order) and paid < bought:
-                if union[L.order[k]]:
-                    k += 1
-                    continue
-                paid += 1
-                k += 1
-            L.pos = snap_to_tie(L.order, L.values, k) if not L.binary else k
+            # budget ran out inside the segment; keep the threshold deployable
+            L.pos = snap_to_tie(L.order, L.values, L.pos)
         trace.append({"rule": rule_id, "marginal_precision": round(margin, 4),
                       "alerts_added": bought, "spent": spent})
 
     thresholds = {r.id: ladders[r.id].threshold_after(ladders[r.id].pos) for r in rules}
     funded = {r.id: ladders[r.id].pos for r in rules}
+
+    # Invariant: the rows the recorded thresholds admit are exactly the rows
+    # that were paid for. Without it a threshold can be written looser than
+    # the budget bought, and every comparison downstream silently overspends
+    # while still calling itself budget-matched.
+    admitted = bytearray(n)
+    for r in rules:
+        L = ladders[r.id]
+        for i in L.order[:L.pos]:
+            admitted[i] = 1
+    if sum(admitted) != spent:
+        raise AssertionError(
+            f"allocator recorded thresholds admitting {sum(admitted):,} rows "
+            f"but paid for {spent:,} -- the two must agree")
+
     flags = array("b", union)
     return {"thresholds": thresholds, "funded_rows": funded, "flags": flags,
             "spent": spent, "trace": trace, "ladders": ladders}

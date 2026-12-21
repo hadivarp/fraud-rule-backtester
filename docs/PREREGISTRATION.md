@@ -181,3 +181,67 @@ What changed:
 The original text is in git history at the hash above. It is superseded rather
 than hidden, so that what was promised beforehand, and when it changed, stays
 checkable.
+
+---
+
+## Addendum — the holdout was opened twice
+
+The pre-registration says the holdout is evaluated once. It was evaluated
+twice. This section records why, and what the first run said, so that the
+second cannot quietly replace it.
+
+**What happened.** The holdout was opened against the frozen artefacts. A
+secondary row looked wrong: at a budget of 10 the frozen rules were spending
+40.4 alerts per 1,000 accounts per day, four times what they were tuned to.
+Investigating that found two bugs in `allocate.py`, both in how a threshold is
+*recorded* rather than how alerts are chosen:
+
+1. When the budget ran out partway through a segment, the ladder position was
+   re-derived afterwards by walking forward looking for unpaid rows. By then
+   every row just bought was in the union, so the walk skipped past them and
+   stopped about twice as far down. At a budget of 10 it recorded a threshold
+   admitting 9,430 rows when 4,715 had been paid for.
+2. A binary rule reported its nominal threshold even when it had never been
+   funded, so `new_merchant_category` was written as "on" into allocations
+   that had not bought it, switching an unpaid rule on downstream.
+
+Bug 2 never reached the primary comparison: `compare_sets.py` filtered unfunded
+rules out when writing `data/frozen_rules.json`. Bug 1 did reach it, slightly —
+the recorded budget-25 threshold for `amount_vs_category_norm` moved from
+12.746323 to 12.930310 once fixed.
+
+`allocate.py` now asserts the invariant that was violated: the rows a recorded
+threshold admits must be exactly the rows that were paid for.
+
+**The first run's primary result, in full**, scored against the buggy
+thresholds, 10,000 bootstrap replicates, seed 20261221:
+
+| | case recall |
+| --- | --- |
+| B0 amount | 85.45% |
+| C1 logistic | 84.76% |
+| frozen rules | 84.06% |
+
+| comparison | difference | 95% interval | verdict |
+| --- | --- | --- | --- |
+| B0 − frozen rules | +1.39% | [+0.44%, +2.56%] | B0 wins |
+| B0 − C1 | +0.69% | [−0.47%, +1.95%] | tie |
+| C1 − frozen rules | +0.69% | [−0.68%, +2.06%] | tie |
+
+Realised budgets: frozen rules 26.5, B0 28.5, C1 15.7 alerts per 1,000 accounts
+per day.
+
+It is kept at `data/holdout_run1_superseded.json`.
+
+**What was not done.** No threshold, weight, feature, rule set or decision rule
+was changed in response to any holdout number. The only change was to the code
+that writes a threshold down, and it was found by checking a number that was
+internally inconsistent, not by checking whether a result was favourable. The
+second run uses the same decision rule, the same budget, the same test and the
+same seed.
+
+**How to read this.** A second look at a holdout is a real cost and is not
+waved away by the fix being a bug fix — the opportunity to see the answer
+before correcting the method is exactly what a sealed holdout exists to
+remove. The two runs are published side by side. If they disagree, trust
+neither without a fresh period.
